@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 880" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="1240" height="880" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Encoder bench: 2 x JGA25-370 + HW-095 (L298N) + ESP32</text>
+<rect x="40" y="100" width="200" height="170" rx="8" fill="#eef3fb" stroke="#333" stroke-width="2"/>
+<text x="140.0" y="122" text-anchor="middle" font-weight="bold" font-size="15">JGA25 LEFT</text>
+<rect x="40" y="470" width="200" height="170" rx="8" fill="#eef3fb" stroke="#333" stroke-width="2"/>
+<text x="140.0" y="492" text-anchor="middle" font-weight="bold" font-size="15">JGA25 RIGHT</text>
+<circle cx="240" cy="155" r="5" fill="#222" stroke="#333"/>
+<text x="230" y="159" text-anchor="end" fill="#111" font-size="13">pin 2  enc GND</text>
+<circle cx="240" cy="183" r="5" fill="#2ca02c" stroke="#333"/>
+<text x="230" y="187" text-anchor="end" fill="#111" font-size="13">pin 3  enc A</text>
+<circle cx="240" cy="211" r="5" fill="#d4a000" stroke="#333"/>
+<text x="230" y="215" text-anchor="end" fill="#111" font-size="13">pin 4  enc B</text>
+<circle cx="240" cy="239" r="5" fill="#d62728" stroke="#333"/>
+<text x="230" y="243" text-anchor="end" fill="#111" font-size="13">pin 5  enc 3V3</text>
+<circle cx="240" cy="525" r="5" fill="#222" stroke="#333"/>
+<text x="230" y="529" text-anchor="end" fill="#111" font-size="13">pin 2  enc GND</text>
+<circle cx="240" cy="553" r="5" fill="#2ca02c" stroke="#333"/>
+<text x="230" y="557" text-anchor="end" fill="#111" font-size="13">pin 3  enc A</text>
+<circle cx="240" cy="581" r="5" fill="#d4a000" stroke="#333"/>
+<text x="230" y="585" text-anchor="end" fill="#111" font-size="13">pin 4  enc B</text>
+<circle cx="240" cy="609" r="5" fill="#d62728" stroke="#333"/>
+<text x="230" y="613" text-anchor="end" fill="#111" font-size="13">pin 5  enc 3V3</text>
+<circle cx="100" cy="100" r="5" fill="#e67e22" stroke="#333"/>
+<text x="100" y="84" text-anchor="middle" fill="#111" font-size="12">1 M−</text>
+<circle cx="100" cy="640" r="5" fill="#e67e22" stroke="#333"/>
+<text x="100" y="664" text-anchor="middle" fill="#111" font-size="12">1 M−</text>
+<circle cx="180" cy="100" r="5" fill="#e67e22" stroke="#333"/>
+<text x="180" y="84" text-anchor="middle" fill="#111" font-size="12">6 M+</text>
+<circle cx="180" cy="640" r="5" fill="#e67e22" stroke="#333"/>
+<text x="180" y="664" text-anchor="middle" fill="#111" font-size="12">6 M+</text>
+<rect x="470" y="100" width="200" height="540" rx="8" fill="#eaf6ea" stroke="#333" stroke-width="2"/>
+<text x="570.0" y="122" text-anchor="middle" font-weight="bold" font-size="15">ESP32 DevKit</text>
+<text x="570.0" y="140" text-anchor="middle" fill="#555" font-size="11">(top view, pin names only)</text>
+<circle cx="470" cy="200" r="5" fill="#d62728" stroke="#333"/>
+<text x="480" y="204" text-anchor="start" fill="#111" font-size="13">3V3</text>
+<circle cx="470" cy="230" r="5" fill="#222" stroke="#333"/>
+<text x="480" y="234" text-anchor="start" fill="#111" font-size="13">GND</text>
+<circle cx="470" cy="290" r="5" fill="#2ca02c" stroke="#333"/>
+<text x="480" y="294" text-anchor="start" fill="#111" font-size="13">GPIO34</text>
+<circle cx="470" cy="320" r="5" fill="#d4a000" stroke="#333"/>
+<text x="480" y="324" text-anchor="start" fill="#111" font-size="13">GPIO35</text>
+<circle cx="470" cy="500" r="5" fill="#2ca02c" stroke="#333"/>
+<text x="480" y="504" text-anchor="start" fill="#111" font-size="13">GPIO32</text>
+<circle cx="470" cy="530" r="5" fill="#d4a000" stroke="#333"/>
+<text x="480" y="534" text-anchor="start" fill="#111" font-size="13">GPIO13</text>
+<circle cx="670" cy="170" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="660" y="174" text-anchor="end" fill="#111" font-size="13">GPIO25</text>
+<circle cx="670" cy="210" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="660" y="214" text-anchor="end" fill="#111" font-size="13">GPIO26</text>
+<circle cx="670" cy="250" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="660" y="254" text-anchor="end" fill="#111" font-size="13">GPIO27</text>
+<circle cx="670" cy="290" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="660" y="294" text-anchor="end" fill="#111" font-size="13">GPIO33</text>
+<circle cx="670" cy="560" r="5" fill="#222" stroke="#333"/>
+<text x="660" y="564" text-anchor="end" fill="#111" font-size="13">GND</text>
+<polyline points="240,239 300,239 300,200 470,200" fill="none" stroke="#d62728" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,609 300,609 300,200" fill="none" stroke="#d62728" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="300" cy="200" r="5" fill="#d62728" stroke="#333"/>
+<polyline points="240,155 330,155 330,230 470,230" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,525 330,525 330,230" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="330" cy="230" r="5" fill="#222" stroke="#333"/>
+<polyline points="240,183 360,183 360,290 470,290" fill="none" stroke="#2ca02c" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,211 390,211 390,320 470,320" fill="none" stroke="#d4a000" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,553 420,553 420,500 470,500" fill="none" stroke="#2ca02c" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,581 445,581 445,530 470,530" fill="none" stroke="#d4a000" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="900" y="100" width="260" height="540" rx="8" fill="#fdf1e6" stroke="#333" stroke-width="2"/>
+<text x="1030.0" y="122" text-anchor="middle" font-weight="bold" font-size="15">HW-095 (L298N) dual H-bridge</text>
+<circle cx="900" cy="170" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="910" y="174" text-anchor="start" fill="#111" font-size="13">IN1</text>
+<polyline points="670,170 900,170" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="900" cy="210" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="910" y="214" text-anchor="start" fill="#111" font-size="13">IN2</text>
+<polyline points="670,210 900,210" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="900" cy="250" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="910" y="254" text-anchor="start" fill="#111" font-size="13">IN3</text>
+<polyline points="670,250 900,250" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="900" cy="290" r="5" fill="#1f77b4" stroke="#333"/>
+<text x="910" y="294" text-anchor="start" fill="#111" font-size="13">IN4</text>
+<polyline points="670,290 900,290" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="900" cy="560" r="5" fill="#222" stroke="#333"/>
+<text x="910" y="564" text-anchor="start" fill="#111" font-size="13">GND (logic/power)</text>
+<polyline points="670,560 900,560" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="912" y="340" text-anchor="start" fill="#a00" font-size="12">ENA / ENB: leave jumpers ON</text>
+<text x="912" y="358" text-anchor="start" fill="#a00" font-size="12">(always enabled; PWM goes on IN pins)</text>
+<text x="912" y="390" text-anchor="start" fill="#a00" font-size="12">5V-EN jumper: REMOVE, leave 5V pin</text>
+<text x="912" y="408" text-anchor="start" fill="#a00" font-size="12">unconnected (ESP32 is on USB)</text>
+<circle cx="960" cy="100" r="5" fill="#e67e22" stroke="#333"/>
+<text x="960" y="92" text-anchor="middle" fill="#111" font-size="13">OUT1</text>
+<circle cx="1030" cy="100" r="5" fill="#e67e22" stroke="#333"/>
+<text x="1030" y="92" text-anchor="middle" fill="#111" font-size="13">OUT2</text>
+<circle cx="960" cy="640" r="5" fill="#e67e22" stroke="#333"/>
+<text x="960" y="660" text-anchor="middle" fill="#111" font-size="13">OUT3</text>
+<circle cx="1030" cy="640" r="5" fill="#e67e22" stroke="#333"/>
+<text x="1030" y="660" text-anchor="middle" fill="#111" font-size="13">OUT4</text>
+<polyline points="100,100 100,62 960,62 960,100" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="180,100 180,76 1030,76 1030,100" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="100,640 100,716 960,716 960,640" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="180,640 180,700 1030,700 1030,640" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1030" y="760" width="190" height="80" rx="8" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+<text x="1125.0" y="782" text-anchor="middle" font-weight="bold" font-size="15">Motor battery</text>
+<circle cx="1160" cy="430" r="5" fill="#d62728" stroke="#333"/>
+<text x="1150" y="434" text-anchor="end" fill="#111" font-size="13">+12V (Vmotor)</text>
+<circle cx="1160" cy="470" r="5" fill="#222" stroke="#333"/>
+<text x="1150" y="474" text-anchor="end" fill="#111" font-size="13">GND</text>
+<polyline points="1160,430 1205,430 1205,760" fill="none" stroke="#d62728" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1198" y="805" text-anchor="end" fill="#111" font-size="14">+</text>
+<polyline points="1160,470 1185,470 1185,760" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1178" y="805" text-anchor="end" fill="#111" font-size="14">−</text>
+<text x="1220" y="860" text-anchor="end" fill="#a00" font-size="12">battery − must also join the ESP32 GND bus</text>
+<text x="20" y="840" text-anchor="start" fill="#a00" font-size="12">Orange = motor power (pins 1/6, never to the ESP32).  Encoder pin 5 gets 3V3 only: motor voltage on it destroys the encoder.</text>
+</svg>

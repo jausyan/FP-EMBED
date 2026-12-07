@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 960" width="1300" height="960" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1300" height="960" fill="#fff"/>
+<text x="40" y="38" font-size="22" text-anchor="start" fill="#111" font-weight="700">Self-balancing robot — wiring scheme</text>
+<text x="40" y="58" font-size="12" text-anchor="start" fill="#555">ESP32-WROOM · MPU6050 · L298N · 2× JGA25-370 (12 V, 6-pin encoder) · MP1584 buck · 5-ch IR array</text>
+<rect x="40" y="100" width="130" height="70" rx="8" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
+<text x="105.0" y="122" text-anchor="middle" font-weight="700" font-size="15">2S / 3S LiPo</text>
+<text x="105.0" y="140" text-anchor="middle" font-size="11" fill="#555">7.4 V (2S) or 11.1 V</text>
+<text x="176" y="116" font-size="14" text-anchor="start" fill="#d62828" font-weight="700">+</text>
+<text x="176" y="160" font-size="14" text-anchor="start" fill="#111" font-weight="700">−</text>
+<polyline points="170,120 220,120" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="220" y="105" width="70" height="30" rx="8" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="255.0" y="127" text-anchor="middle" font-weight="700" font-size="15">Switch</text>
+<polyline points="290,120 400,120" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="340" cy="120" r="4" fill="#d62828"/>
+<polyline points="340,120 340,82 820,82 820,230" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="600" y="76" font-size="11" text-anchor="middle" fill="#d62828" font-weight="700">VBAT (battery after the switch)</text>
+<polyline points="170,155 170,175" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="170,175 170,189" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="156" y1="189" x2="184" y2="189" stroke="#222" stroke-width="2"/>
+<line x1="161" y1="193" x2="179" y2="193" stroke="#222" stroke-width="2"/>
+<line x1="166" y1="197" x2="174" y2="197" stroke="#222" stroke-width="2"/>
+<rect x="400" y="100" width="160" height="75" rx="8" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
+<text x="480.0" y="122" text-anchor="middle" font-weight="700" font-size="15"></text>
+<text x="480" y="135" font-size="14" text-anchor="middle" fill="#111" font-weight="700">MP1584 buck</text>
+<text x="480" y="150" font-size="10" text-anchor="middle" fill="#555">set to 5.0 V</text>
+<text x="406" y="124" font-size="11" text-anchor="start" fill="#111">IN+</text>
+<text x="406" y="159" font-size="11" text-anchor="start" fill="#111">IN−</text>
+<text x="554" y="124" font-size="11" text-anchor="end" fill="#111">OUT+</text>
+<text x="554" y="159" font-size="11" text-anchor="end" fill="#111">OUT−</text>
+<polyline points="400,155 380,155" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="380,155 380,169" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="366" y1="169" x2="394" y2="169" stroke="#222" stroke-width="2"/>
+<line x1="371" y1="173" x2="389" y2="173" stroke="#222" stroke-width="2"/>
+<line x1="376" y1="177" x2="384" y2="177" stroke="#222" stroke-width="2"/>
+<polyline points="560,155 580,155" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="580,155 580,169" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="566" y1="169" x2="594" y2="169" stroke="#222" stroke-width="2"/>
+<line x1="571" y1="173" x2="589" y2="173" stroke="#222" stroke-width="2"/>
+<line x1="576" y1="177" x2="584" y2="177" stroke="#222" stroke-width="2"/>
+<polyline points="560,120 580,120 580,215 430,215 430,260" fill="none" stroke="#e8830c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="590" y="205" font-size="11" text-anchor="start" fill="#e8830c" font-weight="700">5 V</text>
+<rect x="330" y="260" width="200" height="510" rx="8" fill="#eef6ff" stroke="#444" stroke-width="2"/>
+<text x="430.0" y="252" text-anchor="middle" font-weight="700" font-size="15">ESP32-WROOM DevKit</text>
+<text x="338" y="294" font-size="11" text-anchor="start" fill="#111">3V3</text>
+<text x="338" y="324" font-size="11" text-anchor="start" fill="#111">GND</text>
+<text x="338" y="384" font-size="11" text-anchor="start" fill="#111">GPIO21 (SDA)</text>
+<text x="338" y="424" font-size="11" text-anchor="start" fill="#111">GPIO22 (SCL)</text>
+<text x="338" y="524" font-size="11" text-anchor="start" fill="#111">GPIO16</text>
+<text x="338" y="564" font-size="11" text-anchor="start" fill="#111">GPIO17</text>
+<text x="338" y="604" font-size="11" text-anchor="start" fill="#111">GPIO18</text>
+<text x="338" y="644" font-size="11" text-anchor="start" fill="#111">GPIO19</text>
+<text x="338" y="684" font-size="11" text-anchor="start" fill="#111">GPIO23</text>
+<text x="338" y="724" font-size="11" text-anchor="start" fill="#111">GPIO32 (VBAT)</text>
+<text x="430" y="282" font-size="11" text-anchor="middle" fill="#111">VIN (5 V)</text>
+<text x="522" y="324" font-size="11" text-anchor="end" fill="#111">GPIO25</text>
+<text x="522" y="364" font-size="11" text-anchor="end" fill="#111">GPIO26</text>
+<text x="522" y="404" font-size="11" text-anchor="end" fill="#111">GPIO27</text>
+<text x="522" y="444" font-size="11" text-anchor="end" fill="#111">GPIO33</text>
+<text x="374" y="764" font-size="11" text-anchor="start" fill="#111" transform="rotate(-90 374 764)">IO39 (VN)</text>
+<text x="414" y="764" font-size="11" text-anchor="start" fill="#111" transform="rotate(-90 414 764)">IO36 (VP)</text>
+<text x="454" y="764" font-size="11" text-anchor="start" fill="#111" transform="rotate(-90 454 764)">IO35 (D35)</text>
+<text x="494" y="764" font-size="11" text-anchor="start" fill="#111" transform="rotate(-90 494 764)">IO34 (D34)</text>
+<text x="522" y="484" font-size="11" text-anchor="end" fill="#111">GND</text>
+<polyline points="530,480 560,480" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="560,480 560,494" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="546" y1="494" x2="574" y2="494" stroke="#222" stroke-width="2"/>
+<line x1="551" y1="498" x2="569" y2="498" stroke="#222" stroke-width="2"/>
+<line x1="556" y1="502" x2="564" y2="502" stroke="#222" stroke-width="2"/>
+<rect x="70" y="270" width="170" height="190" rx="8" fill="#fff7e6" stroke="#444" stroke-width="2"/>
+<text x="155.0" y="262" text-anchor="middle" font-weight="700" font-size="15">MPU6050 (GY-521)</text>
+<text x="155.0" y="452" text-anchor="middle" font-size="11" fill="#555">I²C address 0x68</text>
+<text x="232" y="294" font-size="11" text-anchor="end" fill="#111">VCC</text>
+<text x="232" y="324" font-size="11" text-anchor="end" fill="#111">GND</text>
+<text x="232" y="384" font-size="11" text-anchor="end" fill="#111">SDA</text>
+<text x="232" y="424" font-size="11" text-anchor="end" fill="#111">SCL</text>
+<polyline points="240,290 330,290" fill="none" stroke="#8e44ad" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,320 330,320" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,380 330,380" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,420 330,420" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="70" y="500" width="170" height="200" rx="8" fill="#fff7e6" stroke="#444" stroke-width="2"/>
+<text x="155.0" y="492" text-anchor="middle" font-weight="700" font-size="15">TCRT5000 IR array</text>
+<text x="232" y="524" font-size="11" text-anchor="end" fill="#111">S1</text>
+<polyline points="240,520 330,520" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="232" y="564" font-size="11" text-anchor="end" fill="#111">S2</text>
+<polyline points="240,560 330,560" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="232" y="604" font-size="11" text-anchor="end" fill="#111">S3</text>
+<polyline points="240,600 330,600" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="232" y="644" font-size="11" text-anchor="end" fill="#111">S4</text>
+<polyline points="240,640 330,640" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="232" y="684" font-size="11" text-anchor="end" fill="#111">S5</text>
+<polyline points="240,680 330,680" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="78" y="694" font-size="10" text-anchor="start" fill="#555">VCC → 3V3, GND → ⏚</text>
+<rect x="70" y="705" width="170" height="40" rx="8" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="155.0" y="727" text-anchor="middle" font-weight="700" font-size="15">Divider (optional)</text>
+<polyline points="240,720 330,720" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="78" y="740" font-size="9" text-anchor="start" fill="#555">VBAT─20k─●─10k─⏚ (30k for 3S)</text>
+<rect x="760" y="230" width="250" height="280" rx="8" fill="#fdeeee" stroke="#444" stroke-width="2"/>
+<text x="885.0" y="252" text-anchor="middle" font-weight="700" font-size="15"></text>
+<text x="885" y="385" font-size="15" text-anchor="middle" fill="#111" font-weight="700">L298N module</text>
+<text x="768" y="284" font-size="11" text-anchor="start" fill="#111">ENA [jumper ON]</text>
+<text x="768" y="324" font-size="11" text-anchor="start" fill="#111">IN1</text>
+<text x="768" y="364" font-size="11" text-anchor="start" fill="#111">IN2</text>
+<text x="768" y="404" font-size="11" text-anchor="start" fill="#111">IN3</text>
+<text x="768" y="444" font-size="11" text-anchor="start" fill="#111">IN4</text>
+<text x="768" y="484" font-size="11" text-anchor="start" fill="#111">ENB [jumper ON]</text>
+<polyline points="530,320 760,320" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="530,360 760,360" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="530,400 760,400" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="530,440 760,440" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="645" y="312" font-size="10" text-anchor="middle" fill="#555">10 kΩ pull-down on each IN to ⏚ (4×)</text>
+<rect x="808" y="226" width="24" height="10" fill="#444"/>
+<text x="820" y="256" font-size="11" text-anchor="middle" fill="#111">+12V</text>
+<rect x="868" y="226" width="24" height="10" fill="#444"/>
+<text x="880" y="256" font-size="11" text-anchor="middle" fill="#111">GND</text>
+<rect x="928" y="226" width="24" height="10" fill="#444"/>
+<text x="940" y="256" font-size="11" text-anchor="middle" fill="#111">5V</text>
+<polyline points="880,230 880,205" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="880,205 880,219" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="866" y1="219" x2="894" y2="219" stroke="#222" stroke-width="2"/>
+<line x1="871" y1="223" x2="889" y2="223" stroke="#222" stroke-width="2"/>
+<line x1="876" y1="227" x2="884" y2="227" stroke="#222" stroke-width="2"/>
+<polyline points="940,230 940,212" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="940" y="205" font-size="10" text-anchor="middle" fill="#a00">✕ unused</text>
+<text x="885" y="300" font-size="10" text-anchor="start" fill="#a00">remove 5V-EN jumper</text>
+<rect x="788" y="506" width="24" height="10" fill="#444"/>
+<text x="800" y="498" font-size="11" text-anchor="middle" fill="#111">OUT1</text>
+<rect x="838" y="506" width="24" height="10" fill="#444"/>
+<text x="850" y="498" font-size="11" text-anchor="middle" fill="#111">OUT2</text>
+<rect x="908" y="506" width="24" height="10" fill="#444"/>
+<text x="920" y="498" font-size="11" text-anchor="middle" fill="#111">OUT3</text>
+<rect x="958" y="506" width="24" height="10" fill="#444"/>
+<text x="970" y="498" font-size="11" text-anchor="middle" fill="#111">OUT4</text>
+<rect x="700" y="650" width="180" height="120" rx="8" fill="#eefaf0" stroke="#444" stroke-width="2"/>
+<text x="790.0" y="672" text-anchor="middle" font-weight="700" font-size="15">Motor L (JGA25)</text>
+<text x="740" y="682" font-size="10" text-anchor="middle" fill="#111">1 M1</text>
+<text x="840" y="682" font-size="10" text-anchor="middle" fill="#111">6 M2</text>
+<text x="725" y="760" font-size="10" text-anchor="middle" fill="#111">2 GND</text>
+<text x="765" y="760" font-size="10" text-anchor="middle" fill="#111">3 A</text>
+<text x="805" y="760" font-size="10" text-anchor="middle" fill="#111">4 B</text>
+<text x="845" y="760" font-size="10" text-anchor="middle" fill="#111">5 3V3</text>
+<rect x="910" y="650" width="180" height="120" rx="8" fill="#eefaf0" stroke="#444" stroke-width="2"/>
+<text x="1000.0" y="672" text-anchor="middle" font-weight="700" font-size="15">Motor R (JGA25)</text>
+<text x="950" y="682" font-size="10" text-anchor="middle" fill="#111">1 M1</text>
+<text x="1050" y="682" font-size="10" text-anchor="middle" fill="#111">6 M2</text>
+<text x="935" y="760" font-size="10" text-anchor="middle" fill="#111">2 GND</text>
+<text x="975" y="760" font-size="10" text-anchor="middle" fill="#111">3 A</text>
+<text x="1015" y="760" font-size="10" text-anchor="middle" fill="#111">4 B</text>
+<text x="1055" y="760" font-size="10" text-anchor="middle" fill="#111">5 3V3</text>
+<polyline points="800,516 800,600 740,600 740,650" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="850,516 850,585 840,585 840,650" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="920,516 920,600 950,600 950,650" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="970,516 970,585 1050,585 1050,650" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="985" y="572" font-size="10" text-anchor="start" fill="#d62828">motor power (PWM)</text>
+<polyline points="725,770 725,788" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="725,788 725,802" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="711" y1="802" x2="739" y2="802" stroke="#222" stroke-width="2"/>
+<line x1="716" y1="806" x2="734" y2="806" stroke="#222" stroke-width="2"/>
+<line x1="721" y1="810" x2="729" y2="810" stroke="#222" stroke-width="2"/>
+<polyline points="935,770 935,788" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="935,788 935,802" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<line x1="921" y1="802" x2="949" y2="802" stroke="#222" stroke-width="2"/>
+<line x1="926" y1="806" x2="944" y2="806" stroke="#222" stroke-width="2"/>
+<line x1="931" y1="810" x2="939" y2="810" stroke="#222" stroke-width="2"/>
+<polyline points="845,770 845,790" fill="none" stroke="#8e44ad" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="845" y="806" font-size="11" text-anchor="middle" fill="#8e44ad" font-weight="700">3V3</text>
+<polyline points="1055,770 1055,790" fill="none" stroke="#8e44ad" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1055" y="806" font-size="11" text-anchor="middle" fill="#8e44ad" font-weight="700">3V3</text>
+<polyline points="370,770 370,880 1015,880 1015,770" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="410,770 410,860 975,860 975,770" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="450,770 450,840 805,840 805,770" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="490,770 490,820 765,820 765,770" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="520" y="812" font-size="10" text-anchor="start" fill="#1a9850" font-weight="700">encoder A/B signals (3.3 V)</text>
+<text x="40" y="700" font-size="1" text-anchor="start" fill="#111"></text>
+<rect x="1040" y="230" width="250" height="270" rx="8" fill="#fffdf2" stroke="#999"/>
+<text x="1052" y="252" font-size="11" text-anchor="start" fill="#111" font-weight="700">Notes</text>
+<text x="1052" y="272" font-size="11" text-anchor="start" fill="#111">• ENA/ENB jumpers stay ON</text>
+<text x="1052" y="292" font-size="11" text-anchor="start" fill="#111">• Remove the 5V-EN jumper; do not</text>
+<text x="1052" y="312" font-size="11" text-anchor="start" fill="#111">  use the L298 5V pin</text>
+<text x="1052" y="332" font-size="11" text-anchor="start" fill="#111">• ESP32 is powered by the buck (VIN)</text>
+<text x="1052" y="352" font-size="11" text-anchor="start" fill="#111">• M1/M2 only set the spin direction:</text>
+<text x="1052" y="372" font-size="11" text-anchor="start" fill="#111">  flip MOTOR_x_SIGN in config.h</text>
+<text x="1052" y="392" font-size="11" text-anchor="start" fill="#111">• Encoder VCC = 3V3 only, NEVER</text>
+<text x="1052" y="412" font-size="11" text-anchor="start" fill="#111">  the battery (it destroys the encoder)</text>
+<text x="1052" y="432" font-size="11" text-anchor="start" fill="#111">• GPIO34/35/36/39: no pull-ups; add</text>
+<text x="1052" y="452" font-size="11" text-anchor="start" fill="#111">  10 kΩ to 3V3 if encoder_test fails</text>
+<text x="1052" y="472" font-size="11" text-anchor="start" fill="#111">• All ⏚ are ONE common GND bus</text>
+<rect x="1105" y="640" width="185" height="125" rx="8" fill="#fff" stroke="#999"/>
+<polyline points="1115,660 1150,660" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1158" y="664" font-size="11" text-anchor="start" fill="#111">Battery / motor power</text>
+<polyline points="1115,678 1150,678" fill="none" stroke="#e8830c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1158" y="682" font-size="11" text-anchor="start" fill="#111">5 V</text>
+<polyline points="1115,696 1150,696" fill="none" stroke="#8e44ad" stroke-width="3" stroke-linejoin="round"/>
+<text x="1158" y="700" font-size="11" text-anchor="start" fill="#111">3.3 V</text>
+<polyline points="1115,714 1150,714" fill="none" stroke="#1a9850" stroke-width="3" stroke-linejoin="round"/>
+<text x="1158" y="718" font-size="11" text-anchor="start" fill="#111">Digital in (encoder, IR)</text>
+<polyline points="1115,732 1150,732" fill="none" stroke="#1f6feb" stroke-width="3" stroke-linejoin="round"/>
+<text x="1158" y="736" font-size="11" text-anchor="start" fill="#111">Digital out / I²C / ADC</text>
+<polyline points="1115,750 1150,750" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1158" y="754" font-size="11" text-anchor="start" fill="#111">GND ⏚</text>
+</svg>
