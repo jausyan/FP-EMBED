@@ -4,7 +4,7 @@ Files: `cad/stl/*.stl` (print these) · `cad/generate_chassis.py` (parametric so
 
 ![assembly](assets/chassis_assembly_iso.png)
 
-For: **2 × JGA25-370 motors with encoder** (Ø25 mm, lying along the axle), 65 mm wheels with a 4 mm D-bore, a **perfboard cut to 5 × 9 cm**, an L298N module, ESP32-WROOM, a **2S LiPo or a 2×18650 holder** (up to 78 × 41 × 20 mm). There is **no IR sensor mount** yet; it is added for Mode 2.
+For: **2 × JGA25-370 motors with encoder** (Ø25 mm, lying along the axle), 65 mm wheels with a 4 mm D-bore, a **perfboard cut to 5 × 9 cm**, an L298N module, ESP32-WROOM, a **2S LiPo or a 2×18650 holder** (up to 78 × 41 × 20 mm). There is no sensor mount: the robot is remote-controlled only.
 
 > **Not printed or test-fitted yet.** The JGA25 sizes below are typical values (suppliers differ by a few mm). Print the fit-test piece first (section 4) and measure your motor with calipers.
 

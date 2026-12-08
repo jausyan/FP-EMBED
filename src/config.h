@@ -13,9 +13,6 @@ constexpr int PIN_R_IA = 27, PIN_R_IB = 33;     // right motor: IN3 (forward PWM
 // JGA25 encoders (3.3 V powered). GPIO34/35/36/39 are input-only: ideal for the encoder signals.
 constexpr int PIN_ENC_L_A = 34, PIN_ENC_L_B = 35;
 constexpr int PIN_ENC_R_A = 36, PIN_ENC_R_B = 39;
-// 5-channel TCRT5000 line array (digital outputs), left -> right, mode 2
-constexpr int PIN_IR[5] = {16, 17, 18, 19, 23};
-constexpr bool IR_ACTIVE_HIGH = false;           // most modules: DO goes LOW on a dark (black) surface? set true if HIGH on black
 constexpr int PIN_LED = 2;
 constexpr int PIN_VBAT = 32;                     // optional battery divider (20k top / 10k bottom). -1 = not fitted
 constexpr float VBAT_DIVIDER = 3.0f;
@@ -48,6 +45,6 @@ constexpr float CONTROL_DT = 1.0f / CONTROL_HZ;
 constexpr int PWM_FREQ = 20000;                  // above hearing, fine for the L9110S
 constexpr int PWM_BITS = 10;
 
-// ============================== WIFI (mode 1: RC panel) ========================================
+// ============================== WIFI (RC panel) ========================================
 #define WIFI_SSID "SBR-Kelompok"
 #define WIFI_PASS "balance123"                   // at least 8 characters; change it

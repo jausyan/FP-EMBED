@@ -1,4 +1,4 @@
-// The control panel page (mode 1). Served from flash by web_panel.cpp, talks to the robot over a WebSocket (port 81).
+// The control panel page (remote control only). Served from flash by web_panel.cpp, talks to the robot over a WebSocket (port 81).
 #pragma once
 #include <pgmspace.h>
 
@@ -28,10 +28,9 @@ input[type=range]{width:100%}
 <span id="bat" class="badge">- V</span></header>
 <main>
 <div class="row"><button id="arm" class="arm">ARM (hold it upright)</button><button id="stop" class="stop">STOP</button></div>
-<div class="row"><button id="m0" class="on">Mode 1: RC</button><button id="m1">Mode 2: line AUTO</button></div>
 <canvas id="joy"></canvas>
 <div class="tele"><div>tilt<b id="t_tilt">0</b>deg</div><div>speed<b id="t_v">0</b>m/s</div>
-<div>motor<b id="t_u">0</b>cmd</div><div>line<b id="t_l">-</b>pos</div></div>
+<div>motor<b id="t_u">0</b>cmd</div></div>
 <canvas id="plot"></canvas>
 <details><summary>PID tuning (live)</summary><div id="sliders"></div>
 <div class="row"><button id="save">Save to flash</button></div></details>
@@ -46,9 +45,9 @@ function connect(){ws=new WebSocket('ws://'+location.hostname+':81/');
  ws.onmessage=e=>{const p=e.data.split(',');
   if(p[0]=='T'){const tilt=+p[1];$('t_tilt').textContent=tilt.toFixed(1);$('t_v').textContent=(+p[2]).toFixed(2);
    $('t_u').textContent=(+p[3]).toFixed(2);const s=+p[4];$('st').textContent=STATE[s];
-   $('st').className='badge '+(s==2?'ok':s==1?'warn':'bad');mode=+p[5];$('m0').className=mode?'':'on';$('m1').className=mode?'on':'';
-   $('bat').textContent=(+p[6]).toFixed(2)+' V';$('bat').className='badge '+(+p[6]<6.6?'bad':'');
-   $('t_l').textContent=p[8]=='1'?'lost':(+p[7]).toFixed(1);hist.push(tilt);if(hist.length>160)hist.shift();draw()}
+   $('st').className='badge '+(s==2?'ok':s==1?'warn':'bad');
+   $('bat').textContent=(+p[5]).toFixed(2)+' V';$('bat').className='badge '+(+p[5]<6.6?'bad':'');
+   hist.push(tilt);if(hist.length>160)hist.shift();draw()}
   else if(p[0]=='D'){mk(p[1],+p[2],+p[3],+p[4])}};}
 const sl={};
 function mk(n,v,lo,hi){let r=sl[n];if(!r){const d=document.createElement('div');d.className='sl';
@@ -57,7 +56,7 @@ function mk(n,v,lo,hi){let r=sl[n];if(!r){const d=document.createElement('div');
  a.oninput=()=>{b.value=(+a.value).toFixed(4);send('P,'+n+','+a.value)};b.onchange=()=>{a.value=b.value;send('P,'+n+','+b.value)};
  r=sl[n]={a,b}}r.a.value=v;r.b.value=v.toFixed(4)}
 $('arm').onclick=()=>send('A,1');$('stop').onclick=()=>send('S');$('save').onclick=()=>send('SAVE');
-$('m0').onclick=()=>send('M,0');$('m1').onclick=()=>send('M,1');
+
 const cv=$('joy'),cx=cv.getContext('2d');let drag=false;
 function fit(c){c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio}
 function dj(){fit(cv);const w=cv.width,h=cv.height,r=Math.min(w,h)*.42,ox=w/2,oy=h/2;cx.clearRect(0,0,w,h);

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 960" width="1300" height="960" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="1300" height="960" fill="#fff"/>
 <text x="40" y="38" font-size="22" text-anchor="start" fill="#111" font-weight="700">Self-balancing robot — wiring scheme</text>
-<text x="40" y="58" font-size="12" text-anchor="start" fill="#555">ESP32-WROOM · MPU6050 · L298N · 2× JGA25-370 (12 V, 6-pin encoder) · MP1584 buck · 5-ch IR array</text>
+<text x="40" y="58" font-size="12" text-anchor="start" fill="#555">ESP32-WROOM · MPU6050 · L298N · 2× JGA25-370 (12 V, 6-pin encoder) · MP1584 buck · remote control only</text>
 <rect x="40" y="100" width="130" height="70" rx="8" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
 <text x="105.0" y="122" text-anchor="middle" font-weight="700" font-size="15">2S / 3S LiPo</text>
 <text x="105.0" y="140" text-anchor="middle" font-size="11" fill="#555">7.4 V (2S) or 11.1 V</text>
@@ -45,12 +45,7 @@
 <text x="338" y="324" font-size="11" text-anchor="start" fill="#111">GND</text>
 <text x="338" y="384" font-size="11" text-anchor="start" fill="#111">GPIO21 (SDA)</text>
 <text x="338" y="424" font-size="11" text-anchor="start" fill="#111">GPIO22 (SCL)</text>
-<text x="338" y="524" font-size="11" text-anchor="start" fill="#111">GPIO16</text>
-<text x="338" y="564" font-size="11" text-anchor="start" fill="#111">GPIO17</text>
-<text x="338" y="604" font-size="11" text-anchor="start" fill="#111">GPIO18</text>
-<text x="338" y="644" font-size="11" text-anchor="start" fill="#111">GPIO19</text>
-<text x="338" y="684" font-size="11" text-anchor="start" fill="#111">GPIO23</text>
-<text x="338" y="724" font-size="11" text-anchor="start" fill="#111">GPIO32 (VBAT)</text>
+<text x="338" y="544" font-size="11" text-anchor="start" fill="#111">GPIO32 (VBAT)</text>
 <text x="430" y="282" font-size="11" text-anchor="middle" fill="#111">VIN (5 V)</text>
 <text x="522" y="324" font-size="11" text-anchor="end" fill="#111">GPIO25</text>
 <text x="522" y="364" font-size="11" text-anchor="end" fill="#111">GPIO26</text>
@@ -77,23 +72,10 @@
 <polyline points="240,320 330,320" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="240,380 330,380" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="240,420 330,420" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="70" y="500" width="170" height="200" rx="8" fill="#fff7e6" stroke="#444" stroke-width="2"/>
-<text x="155.0" y="492" text-anchor="middle" font-weight="700" font-size="15">TCRT5000 IR array</text>
-<text x="232" y="524" font-size="11" text-anchor="end" fill="#111">S1</text>
-<polyline points="240,520 330,520" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="232" y="564" font-size="11" text-anchor="end" fill="#111">S2</text>
-<polyline points="240,560 330,560" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="232" y="604" font-size="11" text-anchor="end" fill="#111">S3</text>
-<polyline points="240,600 330,600" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="232" y="644" font-size="11" text-anchor="end" fill="#111">S4</text>
-<polyline points="240,640 330,640" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="232" y="684" font-size="11" text-anchor="end" fill="#111">S5</text>
-<polyline points="240,680 330,680" fill="none" stroke="#1a9850" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="78" y="694" font-size="10" text-anchor="start" fill="#555">VCC → 3V3, GND → ⏚</text>
-<rect x="70" y="705" width="170" height="40" rx="8" fill="#fff" stroke="#444" stroke-width="2"/>
-<text x="155.0" y="727" text-anchor="middle" font-weight="700" font-size="15">Divider (optional)</text>
-<polyline points="240,720 330,720" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="78" y="740" font-size="9" text-anchor="start" fill="#555">VBAT─20k─●─10k─⏚ (30k for 3S)</text>
+<rect x="70" y="525" width="170" height="40" rx="8" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="155.0" y="547" text-anchor="middle" font-weight="700" font-size="15">Divider (optional)</text>
+<polyline points="240,540 330,540" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="78" y="560" font-size="9" text-anchor="start" fill="#555">VBAT─20k─●─10k─⏚ (30k for 3S)</text>
 <rect x="760" y="230" width="250" height="280" rx="8" fill="#fdeeee" stroke="#444" stroke-width="2"/>
 <text x="885.0" y="252" text-anchor="middle" font-weight="700" font-size="15"></text>
 <text x="885" y="385" font-size="15" text-anchor="middle" fill="#111" font-weight="700">L298N module</text>
@@ -192,7 +174,7 @@
 <polyline points="1115,696 1150,696" fill="none" stroke="#8e44ad" stroke-width="3" stroke-linejoin="round"/>
 <text x="1158" y="700" font-size="11" text-anchor="start" fill="#111">3.3 V</text>
 <polyline points="1115,714 1150,714" fill="none" stroke="#1a9850" stroke-width="3" stroke-linejoin="round"/>
-<text x="1158" y="718" font-size="11" text-anchor="start" fill="#111">Digital in (encoder, IR)</text>
+<text x="1158" y="718" font-size="11" text-anchor="start" fill="#111">Digital in (encoders)</text>
 <polyline points="1115,732 1150,732" fill="none" stroke="#1f6feb" stroke-width="3" stroke-linejoin="round"/>
 <text x="1158" y="736" font-size="11" text-anchor="start" fill="#111">Digital out / I²C / ADC</text>
 <polyline points="1115,750 1150,750" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
