@@ -12,6 +12,7 @@ constexpr int IN1 = 25, IN2 = 26;           // L298 left  motor  (OUT1/OUT2)
 constexpr int IN3 = 27, IN4 = 33;           // L298 right motor  (OUT3/OUT4)
 
 // ---- motor data: CHANGE GEAR_RATIO to what is printed on your motor ----------------------------
+constexpr bool USE_RIGHT = false;       // false = bench-test the LEFT motor only
 constexpr int AUTO_PWM_PCT = 50;          // drive duty for the auto cycle
 constexpr uint32_t PHASE_MS = 5000;     // forward / reverse duration
 
@@ -55,10 +56,9 @@ void drive(int pct, bool rev) {                   // IN pins carry PWM, ENA/ENB 
   int fwdL = rev ? IN2 : IN1, offL = rev ? IN1 : IN2;
   int fwdR = rev ? IN4 : IN3, offR = rev ? IN3 : IN4;
   ledcWrite(0, 0); ledcWrite(1, 0); ledcWrite(2, 0); ledcWrite(3, 0);
-  ledcAttachPin(fwdL, 0); ledcAttachPin(fwdR, 2);
-  ledcDetachPin(offL);  ledcDetachPin(offR);
-  digitalWrite(offL, LOW); digitalWrite(offR, LOW);
-  ledcWrite(0, duty); ledcWrite(2, duty);
+  ledcAttachPin(fwdL, 0); ledcDetachPin(offL); digitalWrite(offL, LOW);
+  ledcWrite(0, duty);
+  if (USE_RIGHT) { ledcAttachPin(fwdR, 2); ledcDetachPin(offR); digitalWrite(offR, LOW); ledcWrite(2, duty); }
 }
 
 void report(const char* name, Enc& e, float dt) {
@@ -76,7 +76,7 @@ void setup() {
   for (int p : {IN1, IN2, IN3, IN4}) { pinMode(p, OUTPUT); digitalWrite(p, LOW); }
   for (int ch = 0; ch < 4; ch++) ledcSetup(ch, 20000, 8);   // 20 kHz, 8 bit
   encInit(encL, isrLA, isrLB);
-  encInit(encR, isrRA, isrRB);
+  if (USE_RIGHT) encInit(encR, isrRA, isrRB);
   Serial.printf("\nEncoder bench ready. %.0f counts per output-shaft turn. Turn a shaft by hand.\n", COUNTS_PER_REV);
 }
 
@@ -95,6 +95,6 @@ void loop() {
   }
   if (now - t0 >= 200) {
     float dt = (now - t0) / 1000.0f; t0 = now;
-    report("L", encL, dt); report("R", encR, dt); Serial.println();
+    report("L", encL, dt); if (USE_RIGHT) report("R", encR, dt); Serial.println();
   }
 }

@@ -39,10 +39,7 @@ void onEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t len) {
       gShared.vCmd = constrain(y, -1.f, 1.f) * RC_V_MAX;
       gShared.yawCmd = -constrain(x, -1.f, 1.f) * RC_YAW_MAX;
       gShared.lastCmdMs = millis();
-      if (gShared.mode == 1 && (fabsf(x) > 0.3f || fabsf(y) > 0.3f)) gShared.mode = 0;   // touching the stick = back to RC
     }
-  } else if (msg[0] == 'M') {
-    gShared.mode = (msg[2] == '1') ? 1 : 0;
   } else if (msg[0] == 'A') {
     gShared.armReq = true;
   } else if (msg[0] == 'S' && msg[1] == 0) {
@@ -84,8 +81,8 @@ void webPanelLoop() {
   if (now - lastTele >= 100 && ws.connectedClients() > 0) {
     lastTele = now;
     char buf[112];
-    snprintf(buf, sizeof(buf), "T,%.2f,%.3f,%.3f,%u,%d,%.2f,%.2f,%d", gShared.tiltDeg, gShared.speed, gShared.u,
-             (unsigned)gShared.state, (int)gShared.mode, gShared.vbat, gShared.linePos, gShared.lineLost ? 1 : 0);
+    snprintf(buf, sizeof(buf), "T,%.2f,%.3f,%.3f,%u,%.2f", gShared.tiltDeg, gShared.speed, gShared.u,
+             (unsigned)gShared.state, gShared.vbat);
     ws.broadcastTXT(buf);
   }
 }

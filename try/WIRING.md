@@ -48,3 +48,19 @@ L cnt=   1520   55.0 Hz    19.4 rpm  FWD  bad=0   R cnt=  0   0.0 Hz   0.0 rpm  
 - Turn a shaft by hand: `cnt` must change, `Hz`/`rpm` follow your speed, `FWD`/`REV` follows direction, `bad` stays 0.
 - A motor that shows nothing: check pins 2, 3, 4, 5 of that motor (swap A/B only flips the direction).
 - Keys in the monitor: `z` zero counts, `1`…`9` drive both motors at 10…90 % PWM (20 kHz), `r` toggle direction, `0` stop. Encoder counts then show the real motor speed under power.
+
+## Left motor only, ESP32 DevKit V4 (current bench setup)
+GPIO numbers are chip-level, so the code does not change. Find these pins by their printed label on the board (the physical position differs between DevKit versions):
+
+| Board label | Connects to |
+|---|---|
+| **5V** (this board has no "VIN" label) | buck OUT+ (5.0 V). Do **not** also plug USB in while the buck feeds it |
+| **GND** (any) | ground bus: battery −, buck IN−/OUT−, L298N GND, JGA25 pin 2 |
+| **3V3** | JGA25 pin 5 only |
+| **IO34** | JGA25 pin 3 (encoder A) |
+| **IO35** | JGA25 pin 4 (encoder B) |
+| **IO25** | L298N IN1 |
+| **IO26** | L298N IN2 |
+
+L298N: OUT1 to JGA25 pin 1, OUT2 to JGA25 pin 6, `+12V` to battery +, **`GND` to the ground bus (do this first)**, ENA jumper on, 5V-EN jumper removed. Leave IN3/IN4/ENB unused (ENB jumper on is fine).
+Order: ground bus first, then flash over USB with nothing else attached, then encoder, then L298N logic wires, motor battery last.

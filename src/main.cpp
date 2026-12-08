@@ -1,8 +1,7 @@
 // Self-balancing robot, ITS Praktikum Sistem Tertanam final project.
-//   ESP32-WROOM + MPU6050 + 2x JGA25-370 (12 V, encoder) + L9110S.
+//   ESP32-WROOM + MPU6050 + 2x JGA25-370 (12 V, encoder) + L298N.
 //   Core 1 : 200 Hz control task  (IMU + encoders -> fusion -> cascaded PID -> PWM)
-//   Core 0 : WiFi / web panel (mode 1: RC) , serial console for tuning
-//   Mode 2 : the IR line array drives the same speed / turn commands (navigator.h).
+//   Core 0 : WiFi / web panel (remote control) , serial console for tuning
 #include <Arduino.h>
 #include "battery.h"
 #include "config.h"
@@ -10,7 +9,6 @@
 #include "encoder.h"
 #include "imu.h"
 #include "motor.h"
-#include "navigator.h"
 #include "settings.h"
 #include "shared.h"
 #include "web_panel.h"
@@ -19,21 +17,12 @@ Shared gShared;
 static Imu imu;
 static Battery battery;
 static sbr::BalanceController ctl;
-static sbr::Navigator nav;
 static bool plotOn = false;
-
-static uint8_t readLineBits() {
-  uint8_t b = 0;
-  for (int i = 0; i < 5; i++)
-    if ((digitalRead(PIN_IR[i]) == HIGH) == IR_ACTIVE_HIGH) b |= (1u << i);
-  return b;
-}
 
 static void controlTask(void*) {
   TickType_t last = xTaskGetTickCount();
   const TickType_t period = pdMS_TO_TICKS(1000 / CONTROL_HZ);
   int i2cFail = 0;
-  int lastMode = 0;
   for (;;) {
     vTaskDelayUntil(&last, period);
     uint32_t t0 = micros();
@@ -47,7 +36,7 @@ static void controlTask(void*) {
       ctl.configure(CONTROL_DT);
     }
     if (gShared.stopReq) { ctl.requestArm(false); gShared.stopReq = false; gShared.armReq = false; }
-    if (gShared.armReq) { ctl.requestArm(true); gShared.armReq = false; nav.reset(); }
+    if (gShared.armReq) { ctl.requestArm(true); gShared.armReq = false; }
 
     ImuSample s;
     if (!imu.read(s)) {                              // I2C problem: never keep driving blind
@@ -57,18 +46,9 @@ static void controlTask(void*) {
     }
     i2cFail = 0;
 
-    // ---- commands: RC joystick (with failsafe) or the line follower ----
+    // ---- commands: RC joystick (failsafe: no message for 300 ms = stand still) ----
     float v = 0.f, yaw = 0.f;
-    int mode = gShared.mode;
-    if (mode != lastMode) { nav.reset(); lastMode = mode; }
-    if (mode == 0) {
-      if (millis() - gShared.lastCmdMs < 300) { v = gShared.vCmd; yaw = gShared.yawCmd; }
-    } else {
-      sbr::NavOut o = nav.update(readLineBits(), CONTROL_DT);
-      v = o.vRef; yaw = o.yawRef;
-      gShared.linePos = o.position;
-      gShared.lineLost = o.lost;
-    }
+    if (millis() - gShared.lastCmdMs < 300) { v = gShared.vCmd; yaw = gShared.yawCmd; }
     ctl.setCommand(v, yaw);
 
     sbr::Input in;
@@ -110,8 +90,6 @@ static void serialConsole() {
     else if (!strcmp(line, "save")) { portENTER_CRITICAL(&gShared.mux); sbr::Params p = gShared.pending; portEXIT_CRITICAL(&gShared.mux); saveParams(p); Serial.println("saved"); }
     else if (!strcmp(line, "reset")) { clearSavedParams(); Serial.println("flash cleared, reboot to use the defaults of tuned.h"); }
     else if (!strcmp(line, "plot")) { plotOn = !plotOn; }
-    else if (!strcmp(line, "rc")) gShared.mode = 0;
-    else if (!strcmp(line, "auto")) gShared.mode = 1;
     else if (!strcmp(line, "get")) {
       for (int i = 0; i < NPARAMS; i++) Serial.printf("%s=%.5f\n", PARAMS[i].name, gShared.pending.*(PARAMS[i].field));
       Serial.printf("loop max %u us, overruns %u, i2c errors %u, encoder errors %u, vbat %.2f\n",
@@ -135,7 +113,6 @@ void setup() {
   Serial.begin(115200);
   motorsBegin();                                   // outputs LOW first
   pinMode(PIN_LED, OUTPUT);
-  for (int i = 0; i < 5; i++) pinMode(PIN_IR[i], INPUT);
 
   if (!imu.begin()) {
     Serial.println("MPU6050 not found: check SDA/SCL/3V3/GND");

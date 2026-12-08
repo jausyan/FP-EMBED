@@ -1,7 +1,7 @@
 # FINAL PLAN — Self-Balancing Robot (IMU + wheel encoders, JGA25 motors)
 
 Source: `ref/Guidebook Final Project Sistem Tertanam.pdf`
-Hardware: ESP32-WROOM · MPU6050 · **2 × JGA25-370 12 V with encoder** · L298 H-bridge · 5-channel IR array
+Hardware: ESP32-WROOM · MPU6050 · **2 × JGA25-370 12 V with encoder** · L298 H-bridge · manual (remote) control only
 Chassis (3D-printable, 3 layers): **`CHASSIS.md`** + `cad/stl/`. Firmware: **`src/`**, tests: **`test/`**, simulator: **`test/sim/`**.
 
 > This replaces the earlier "Option 1 (IMU only, yellow TT motors)" plan. With encoder motors the robot is **Option 2** of `PLAN.md`: the IMU gives the tilt, the encoders give speed and position.
@@ -27,16 +27,9 @@ A thick black line on the floor: straight from the blue start dot to checkpoint 
 | Reaches checkpoint 2 | 90 |
 | Reaches checkpoint 3 | 100 |
 
-The guidebook says the robot must be moved through the track **by remote control** (§3.2, step 4), so the robot has **two modes** on the same balance loop:
+The guidebook says the robot must be moved through the track **by remote control** (§3.2, step 4). So the robot is **manual only**: a human steers with the phone control panel, and the ESP32 balances all the time. There is no line sensor and no autonomous mode.
 
-| | **Mode 1: RC (web app)** | **Mode 2: Autonomous (IR)** |
-|---|---|---|
-| Who steers | Human, phone control panel | IR line array + software |
-| Who sets speed | Human (joystick) | Software (slower in curves) |
-| Balance | ESP32, always | ESP32, always |
-| Purpose | **Rule-compliant run, and the fallback** | Extra, more repeatable on the waves |
-
-The balance loop is identical in both modes; the modes only decide two numbers: **speed (m/s)** and **turn rate (rad/s)**. Because the encoders measure real speed, those are real units now. Touching the joystick during Mode 2 returns to Mode 1.
+The joystick only sets two numbers for the balance loop: **speed (m/s)** and **turn rate (rad/s)**. Because the encoders measure real speed, those are real units.
 
 ---
 
@@ -44,22 +37,21 @@ The balance loop is identical in both modes; the modes only decide two numbers: 
 
 | # | Component | Exact type | Key spec | Qty | Role |
 |---|---|---|---|---|---|
-| 1 | Microcontroller | **ESP32-WROOM-32 DevKit** | 240 MHz dual core, WiFi, 3.3 V logic | 1 | Control loop, WiFi panel, line follower |
+| 1 | Microcontroller | **ESP32-WROOM-32 DevKit** | 240 MHz dual core, WiFi, 3.3 V logic | 1 | Control loop, WiFi panel |
 | 2 | IMU | **GY-521 (MPU6050)** | 3-axis accel + gyro, I²C | 1 | Tilt angle + tilt rate |
 | 3 | Motors | **JGA25-370 DC gear motor, 12 V, with Hall encoder, 6-pin** (check the gear ratio printed on yours; 150–300 rpm is ideal) | Ø25 mm, 4 mm D-shaft, 11 pulses/rev/channel on the motor shaft, encoder supply 3.3–5 V | 2 | Wheels + wheel speed/position |
 | 4 | Wheels | **65 mm rubber wheel for the JGA25 (4 mm D-bore hub)** | about 26 mm wide | 2 | |
 | 5 | Motor driver | **L298N dual H-bridge module** (red board, with heatsink) | 5–35 V, 2 A per channel, ~1.8 V voltage drop per channel, ENA/ENB enable pins | 1 | Drives both motors. Keep the ENA/ENB jumpers **on** |
-| 6 | Line sensor | **TCRT5000 5-channel array, digital outputs** | 3.3–5 V | 1 | Mode 2 |
-| 7 | Battery | **2S LiPo 7.4 V ≥ 1000 mAh** (a 2×18650 holder also fits now) | 6.0–8.4 V | 1 | Power |
-| 8 | Regulator | **MP1584EN buck**, set to **5.0 V** first | ≥ 1 A | 1 | ESP32 VIN |
-| 9 | Power switch | slide switch ≥ 2 A | | 1 | |
-| 10 | Capacitors | **470 µF / 16 V** + **100 nF** | | 1 + 1 | Across the L298 +12V terminal and GND |
-| 11 | Resistors | **10 kΩ** | | 4 | Pull-downs on the four L298 IN1–IN4 inputs |
-| 12 | Resistors (optional) | **20 kΩ + 10 kΩ** | divider ratio 3 | 1 + 1 | Battery voltage measurement (GPIO32) |
-| 13 | Chassis | 3D-printed fins + plates (`CHASSIS.md`) + M3 screws | 193 × 65 × 150 mm | 1 | |
-| 14 | Circuit board | **Perfboard 7 × 9 cm, cut to 5 × 9 cm**, female headers | | 1 | Neat circuit (bonus for tidy wiring) |
-| 15 | Wiring | **AWG 22–24 silicone wire**, JST/XT30 battery connector, heat-shrink | | — | |
-| 16 | Phone | any with a browser | | 1 | Web panel |
+| 6 | Battery | **2S LiPo 7.4 V ≥ 1000 mAh** (a 2×18650 holder also fits now) | 6.0–8.4 V | 1 | Power |
+| 7 | Regulator | **MP1584EN buck**, set to **5.0 V** first | ≥ 1 A | 1 | ESP32 VIN |
+| 8 | Power switch | slide switch ≥ 2 A | | 1 | |
+| 9 | Capacitors | **470 µF / 16 V** + **100 nF** | | 1 + 1 | Across the L298 +12V terminal and GND |
+| 10 | Resistors | **10 kΩ** | | 4 | Pull-downs on the four L298 IN1–IN4 inputs |
+| 11 | Resistors (optional) | **20 kΩ + 10 kΩ** | divider ratio 3 | 1 + 1 | Battery voltage measurement (GPIO32) |
+| 12 | Chassis | 3D-printed fins + plates (`CHASSIS.md`) + M3 screws | 193 × 65 × 150 mm | 1 | |
+| 13 | Circuit board | **Perfboard 7 × 9 cm, cut to 5 × 9 cm**, female headers | | 1 | Neat circuit (bonus for tidy wiring) |
+| 14 | Wiring | **AWG 22–24 silicone wire**, JST/XT30 battery connector, heat-shrink | | — | |
+| 15 | Phone | any with a browser | | 1 | Web panel |
 
 Notes:
 - **Why a 12 V motor on 7.4 V works:** the controller thinks in "fraction of battery voltage", so it adapts. Top speed is about 45 % of the rating with the L298 (about 60 % with a lower-drop driver), which is enough for a balancing robot. **Do not use 3S**: the L9110S is limited to 12 V and a full 3S pack is 12.6 V.
@@ -86,9 +78,9 @@ Notes:
           │                          └───┬───────────┘     └──────────────────────┘
           │                              │ 5.0 V
           │                              └────────► ESP32 VIN
-          └────── GND bus: battery−, buck−, ESP32, L298N, MPU6050, encoders, IR array (ALL JOINED)
+          └────── GND bus: battery−, buck−, ESP32, L298N, MPU6050, encoders (ALL JOINED)
 
-   ESP32 3V3 pin feeds: MPU6050 VCC, both encoders (pin 5 "3V3 Encoder +"), IR array VCC.
+   ESP32 3V3 pin feeds: MPU6050 VCC, both encoders (pin 5 "3V3 Encoder +").
    Optional battery sense:  battery+ ──20k──┬──10k── GND ;  the middle point → GPIO32
 ```
 
@@ -124,8 +116,6 @@ The motor pair (pins 1 and 6) only sets the spin direction; the firmware has `MO
    Left encoder  ──►┤ GPIO34 ← A   GPIO35 ← B   (input-only pins)
    Right encoder ──►┤ GPIO36 ← A   GPIO39 ← B   (input-only pins)
                     │                        │
-   IR array ───────►┤ GPIO16 ← DO1 (far left)   GPIO17 ← DO2   GPIO18 ← DO3 (centre)
-                    │ GPIO19 ← DO4              GPIO23 ← DO5 (far right)
    Battery divider ►┤ GPIO32 (optional)      │
    Status LED       │ GPIO2  (on-board)      │
                     └────────────────────────┘
@@ -134,13 +124,12 @@ The motor pair (pins 1 and 6) only sets the spin direction; the firmware has `MO
 | ESP32 pin | Connects to | Function |
 |---|---|---|
 | GPIO21 / GPIO22 | MPU6050 SDA / SCL | I²C, 400 kHz |
-| 3V3 | MPU6050 VCC, encoder pin 5 (×2), IR VCC | Sensor power |
+| 3V3 | MPU6050 VCC, encoder pin 5 (×2) | Sensor power |
 | GPIO25 / GPIO26 | L298 IN1 / IN2 | Left motor forward / reverse PWM (20 kHz) |
 | GPIO27 / GPIO33 | L298 IN3 / IN4 | Right motor forward / reverse PWM (20 kHz) |
 | each of those 4 | 10 kΩ to GND | Pull-down: motors stay still during boot |
 | GPIO34 / GPIO35 | Left encoder A / B | Quadrature, interrupts |
 | GPIO36 (`VP`) / GPIO39 (`VN`) | Right encoder A / B | Quadrature, interrupts |
-| GPIO16, 17, 18, 19, 23 | IR DO1 … DO5 | Line array, left to right |
 | GPIO32 | battery divider middle | Optional ADC |
 | GPIO2 | LED | Status |
 | VIN | buck 5 V | Power |
@@ -192,7 +181,7 @@ The body pitch rate ω is added to the encoder rate because the encoder measures
                           heading ─────────────────────┼──┐                   │
                                                        ▼  │                   ▼
  speed command ─► ramp ─► [ speed PI ] ─► lean command θref ─► [ angle PD, D = gyro ] ─► u_bal
- (joystick / line)                                                                │
+ (joystick)                                                                   │
  turn command ─► [ yaw PI on gyro-z, heading hold from encoders ] ─► u_turn       │
                                                                                   ▼
    u_left  = u_bal − u_turn + kBemf·ψ̇L ──► dead-zone map ─► ×(7.4 V / battery) ─► PWM
@@ -259,8 +248,7 @@ Order of tuning, always with a hand near the robot:
 3. Set `trim` until it stands without drifting (the speed loop already corrects small errors).
 4. Speed loop: if it **surges back and forth** when standing, lower `kvi`; if it **drifts away** and is slow to come back, raise `kvi`; `kvp` adds damping to the speed.
 5. Yaw: if it **wobbles in a straight line**, lower `kyp`; if it **veers**, raise `kyi`.
-6. Mode 2 gains in `navigator.h` (`NavParams`) last.
-7. Copy the final values into `tuned.h`, commit and tag.
+6. Copy the final values into `tuned.h`, commit and tag.
 
 ---
 
@@ -277,17 +265,16 @@ src/
 │   ├── balance.h     fusion + speed / angle / yaw loops + arming state machine
 │   └── tuned.h       the tuned gains (output of test/sim)
 ├── imu.{h,cpp}  encoder.{h,cpp}  motor.{h,cpp}  battery.h     hardware layer
-├── navigator.h       Mode 2: 5-channel line position -> speed + turn commands
-├── web_panel.{h,cpp}, panel_html.h   Mode 1: WiFi AP, WebSocket, the phone panel
+├── web_panel.{h,cpp}, panel_html.h   WiFi AP, WebSocket, the phone panel
 ├── settings.h        parameter table, flash storage (NVS)
 └── shared.h          data between the two cores
 test/
-├── imu_test/  motor_test/  encoder_test/  ir_test/     hardware tests (pio run -e <name>)
+├── imu_test/  motor_test/  encoder_test/     hardware tests (pio run -e <name>)
 └── sim/                                                  native simulator + tuner
-platformio.ini        envs: balance (main), imu_test, motor_test, encoder_test, ir_test
+platformio.ini        envs: balance (main), imu_test, motor_test, encoder_test
 ```
 
-Build and flash with PlatformIO: `pio run -e balance -t upload`. The control task runs on core 1 with high priority and is released every 5 ms by `vTaskDelayUntil`, so WiFi cannot disturb it (core 0). All five PlatformIO environments build without errors, and the controller passes the simulation, but **nothing has been flashed or run on real hardware yet**.
+Build and flash with PlatformIO: `pio run -e balance -t upload`. The control task runs on core 1 with high priority and is released every 5 ms by `vTaskDelayUntil`, so WiFi cannot disturb it (core 0). All four PlatformIO environments build without errors, and the controller passes the simulation, but **nothing has been flashed or run on real hardware yet**.
 
 ### 5.1 Start-up sequence
 
@@ -297,34 +284,20 @@ POWER ON ─► CALIBRATE gyro (2 s, keep still, LED fast) ─► DISARMED (whee
    ─► RUNNING (soft start over 0.5 s, LED solid) ─► release it
 ```
 
-Safety: tilt above 35° disarms; an I²C failure disarms; the joystick failsafe (no message for 300 ms) commands speed 0 so the robot stays standing; **STOP** disarms in every mode.
+Safety: tilt above 35° disarms; an I²C failure disarms; the joystick failsafe (no message for 300 ms) commands speed 0 so the robot stays standing; **STOP** disarms at any time.
 
-### 5.2 Mode 1: RC with the web app
+### 5.2 Remote control with the web app
 
 The ESP32 creates its own hotspot (SSID `SBR-Kelompok`, password in `config.h`). The phone joins it and opens `http://192.168.4.1`: no router or internet needed.
 
 | Element | Function |
 |---|---|
 | ARM / STOP | arm (hold upright) / emergency stop |
-| Mode 1 RC / Mode 2 AUTO | switch modes at any time |
 | Touch joystick | up/down = speed (±0.4 m/s), left/right = turn (±2.2 rad/s), 20 Hz |
-| Telemetry + tilt plot | tilt, speed, motor command, line position, state, battery |
+| Telemetry + tilt plot | tilt, speed, motor command, state, battery |
 | PID tuning | live sliders for every gain, **Save to flash** |
 
-WebSocket messages: `J,x,y` · `M,0|1` · `A,1` · `S` · `P,name,value` · `SAVE` · `GET`; the robot sends `T,tilt,speed,u,state,mode,vbat,linepos,lost` at 10 Hz and `D,name,value,min,max` for the sliders.
-
-### 5.3 Mode 2: line following
-
-The five digital outputs get the weights +2, +1, 0, −1, −2 from left to right, `position = Σ(weight·on)/Σ(on)`, and the navigator outputs
-
-```
-yaw_rate = Kp·position + Kd·d(position)/dt          // the balance loop turns the robot by this rate
-speed    = Vmax − (Vmax − Vmin)·|position|/2        // slower in curves  (0.25 → 0.10 m/s)
-```
-
-Line lost for less than 0.4 s (red dots, small gaps): keep turning toward the last side at the minimum speed. Lost for more than 1 s: stop and stand. All five sensors on (crossing or wide mark): go straight. The speed is real (m/s, from the encoders), so it does not change with the battery any more.
-
-> The IR array needs a mount on the chassis (not designed yet). Keep it 3–5 cm in front of the axle, 5–8 mm above the floor at the driving lean, centred between the wheels. The logic level for "black" is `IR_ACTIVE_HIGH` in `config.h`.
+WebSocket messages: `J,x,y` · `A,1` · `S` · `P,name,value` · `SAVE` · `GET`; the robot sends `T,tilt,speed,u,state,vbat` at 10 Hz and `D,name,value,min,max` for the sliders.
 
 ---
 
@@ -343,8 +316,7 @@ Line lost for less than 0.4 s (red dots, small gaps): keep turning toward the la
 | WiFi lag or drop | 300 ms failsafe; control runs on its own core |
 | IMU vibration | foam-tape mount, 42 Hz DLPF, Kalman gating, gyro D term |
 | Battery sag | voltage divider compensation, charge fully before each run |
-| Red dots look like gaps (Mode 2) | 0.4 s hold with the last steering |
-| Not enough time for Mode 2 | Mode 1 is complete on its own |
+| Driver loses control on the waves | practise the track from the phone; the speed is real (m/s), so it does not depend on the battery; limit `RC_V_MAX` in `config.h` if needed |
 
 ---
 
@@ -356,21 +328,19 @@ Line lost for less than 0.4 s (red dots, small gaps): keep turning toward the la
 | 1 | `imu_test` | gyro offset small; leaning **forward** makes `kalman` positive; shaking shows the Kalman rejecting accelerometer spikes |
 | 2 | `encoder_test` | rolling a wheel **forward** counts up; one turn = `COUNTS_PER_WHEEL_REV`; `bad` stays 0 |
 | 3 | `motor_test` (wheels in the air) | direction OK; prints `MOTOR_DEADZONE` and `kBemf` → put them into `config.h` / `tuned.h` |
-| 4 | `ir_test` | the five bits follow the black line; polarity known |
-| 5 | `balance` firmware, panel | holds the stand for ≥ 30 s (**score 80**) |
-| 6 | + Mode 1 | drives the straight and the waves from the phone (**the guaranteed run**) |
-| 7 | + Mode 2 | follows the line through the waves |
-| 8 | trials | N runs for the README table (distance, time, success / fall) |
+| 4 | `balance` firmware, panel | holds the stand for ≥ 30 s (**score 80**) |
+| 5 | + remote control | drives the straight and the waves from the phone (**the guaranteed run**) |
+| 6 | trials | N runs for the README table (distance, time, success / fall) |
 
 ### Schedule
 
 | Date | Goal |
 |---|---|
 | Sun 6 Dec | Print and assemble the chassis (fit test first), wire power and signals |
-| Mon 7 Dec | Tests 1–4, enter measured numbers |
+| Mon 7 Dec | Tests 1–3, enter measured numbers |
 | Tue 8 Dec | Balancing stable (**80**) |
 | Wed 9 Dec | Panel driving, tuned. **Tag the safe fallback** |
-| Thu 10 Dec | Mode 2 on a taped line like the real track |
+| Thu 10 Dec | Practise driving a taped track like the real one (straight, then waves) |
 | Fri 11 Dec | Freeze code, trials, video, README, **push before 16:00** (aim for 14:00) |
 | Sat 12 Dec | Bunker test: full battery, spare battery, screwdriver, spare wheel set-screw, laptop with known-good firmware |
 
@@ -387,7 +357,7 @@ Line lost for less than 0.4 s (red dots, small gaps): keep turning toward the la
 - How do you tune safely? (simulation first, live panel, order of gains)
 - How is the 5 ms loop timing guaranteed? (own core, `vTaskDelayUntil`)
 - What happens if the phone disconnects, the robot falls, or the IMU fails? (failsafe, disarm)
-- How does the IR array find the line, and what happens at a red dot?
+- Why is there no line sensor? (the rules require remote control)
 
 ## 9. README checklist (guidebook §4.3)
 
