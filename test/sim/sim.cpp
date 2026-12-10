@@ -20,15 +20,15 @@
 using namespace sbr;
 
 struct PlantParams {
-  double mb = 0.384, l = 0.0358, Ib = 6e-4, mw = 0.06, Iw = 3.2e-5, r = 0.0325;
+  double mb = 0.427, l = 0.0405, Ib = 7e-4, mw = 0.06, Iw = 3.2e-5, r = 0.0325;
   double Jr = 6e-7;                      // both rotors, kg m^2 (reflected N^2 times to the wheel)
   double N = 34, Kt = 0.0127, Ke = 0.0127, R = 6.0;
   double fric = 0.05;                    // gearbox friction per motor, wheel side (Nm)  -> the PWM deadzone
-  double Vbat = 7.4, Vdrop = 1.8;       // Vdrop: L298 bipolar bridge loses about 1.8 V (L9110S: 0.3 V)
+  double Vbat = 11.1, Vdrop = 1.8;       // Vdrop: L298 bipolar bridge loses about 1.8 V (L9110S: 0.3 V)
   double Iz = 0.002, cyaw = 0.01, scrub = 0.01, track = 0.167;
   double hImu = 0.06;                    // IMU height above the axle
   double gyroNoise = 0.004, gyroBias = 0.02, accNoise = 0.015, vibr = 1.0;
-  double dead = 0.30;                    // deadzone used by the controller's motor map (what motor_test would measure)
+  double dead = 0.22;                    // deadzone used by the controller's motor map (what motor_test would measure)
   double pwmBits = 10;
   int delay = 1;                         // control ticks of actuator delay
   double theta0 = 2.0;                   // deg, lean when released

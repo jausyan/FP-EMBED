@@ -3,8 +3,8 @@
 <text x="40" y="38" font-size="22" text-anchor="start" fill="#111" font-weight="700">Self-balancing robot — wiring scheme</text>
 <text x="40" y="58" font-size="12" text-anchor="start" fill="#555">ESP32-WROOM · MPU6050 · L298N · 2× JGA25-370 (12 V, 6-pin encoder) · MP1584 buck · remote control only</text>
 <rect x="40" y="100" width="130" height="70" rx="8" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
-<text x="105.0" y="122" text-anchor="middle" font-weight="700" font-size="15">2S / 3S LiPo</text>
-<text x="105.0" y="140" text-anchor="middle" font-size="11" fill="#555">7.4 V (2S) or 11.1 V</text>
+<text x="105.0" y="122" text-anchor="middle" font-weight="700" font-size="15">3S LiPo</text>
+<text x="105.0" y="140" text-anchor="middle" font-size="11" fill="#555">11.1 V (12.6 V full)</text>
 <text x="176" y="116" font-size="14" text-anchor="start" fill="#d62828" font-weight="700">+</text>
 <text x="176" y="160" font-size="14" text-anchor="start" fill="#111" font-weight="700">−</text>
 <polyline points="170,120 220,120" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
@@ -73,9 +73,9 @@
 <polyline points="240,380 330,380" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="240,420 330,420" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
 <rect x="70" y="525" width="170" height="40" rx="8" fill="#fff" stroke="#444" stroke-width="2"/>
-<text x="155.0" y="547" text-anchor="middle" font-weight="700" font-size="15">Divider (optional)</text>
+<text x="155.0" y="547" text-anchor="middle" font-weight="700" font-size="15">VBAT divider (optional)</text>
 <polyline points="240,540 330,540" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="78" y="560" font-size="9" text-anchor="start" fill="#555">VBAT─20k─●─10k─⏚ (30k for 3S)</text>
+<text x="78" y="560" font-size="9" text-anchor="start" fill="#555">VBAT─47k─●─10k─⏚ (ratio 5.7)</text>
 <rect x="760" y="230" width="250" height="280" rx="8" fill="#fdeeee" stroke="#444" stroke-width="2"/>
 <text x="885.0" y="252" text-anchor="middle" font-weight="700" font-size="15"></text>
 <text x="885" y="385" font-size="15" text-anchor="middle" fill="#111" font-weight="700">L298N module</text>
@@ -102,8 +102,8 @@
 <line x1="871" y1="223" x2="889" y2="223" stroke="#222" stroke-width="2"/>
 <line x1="876" y1="227" x2="884" y2="227" stroke="#222" stroke-width="2"/>
 <polyline points="940,230 940,212" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="3 3"/>
-<text x="940" y="205" font-size="10" text-anchor="middle" fill="#a00">✕ unused</text>
-<text x="885" y="300" font-size="10" text-anchor="start" fill="#a00">remove 5V-EN jumper</text>
+<text x="940" y="205" font-size="10" text-anchor="middle" fill="#a00">not connected</text>
+<text x="885" y="300" font-size="10" text-anchor="start" fill="#a00">5V-EN jumper ON</text>
 <rect x="788" y="506" width="24" height="10" fill="#444"/>
 <text x="800" y="498" font-size="11" text-anchor="middle" fill="#111">OUT1</text>
 <rect x="838" y="506" width="24" height="10" fill="#444"/>
@@ -156,8 +156,8 @@
 <rect x="1040" y="230" width="250" height="270" rx="8" fill="#fffdf2" stroke="#999"/>
 <text x="1052" y="252" font-size="11" text-anchor="start" fill="#111" font-weight="700">Notes</text>
 <text x="1052" y="272" font-size="11" text-anchor="start" fill="#111">• ENA/ENB jumpers stay ON</text>
-<text x="1052" y="292" font-size="11" text-anchor="start" fill="#111">• Remove the 5V-EN jumper; do not</text>
-<text x="1052" y="312" font-size="11" text-anchor="start" fill="#111">  use the L298 5V pin</text>
+<text x="1052" y="292" font-size="11" text-anchor="start" fill="#111">• 5V-EN jumper stays ON; the L298</text>
+<text x="1052" y="312" font-size="11" text-anchor="start" fill="#111">  5V pin is NOT connected to the buck</text>
 <text x="1052" y="332" font-size="11" text-anchor="start" fill="#111">• ESP32 is powered by the buck (VIN)</text>
 <text x="1052" y="352" font-size="11" text-anchor="start" fill="#111">• M1/M2 only set the spin direction:</text>
 <text x="1052" y="372" font-size="11" text-anchor="start" fill="#111">  flip MOTOR_x_SIGN in config.h</text>

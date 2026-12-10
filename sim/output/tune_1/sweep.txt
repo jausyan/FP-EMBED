@@ -1,0 +1,11 @@
+case             result  rmsTilt  maxTilt  jitter   vErr
+nominal          ok         1.38     6.35   0.024  0.085
+mass +20 %       ok         1.37     6.29   0.024  0.084
+mass -20 %       ok         1.39     6.40   0.023  0.086
+battery -0.6 V   ok         1.39     6.64   0.025  0.085
+battery +0.8 V   ok         1.25     5.29   0.020  0.082
+vibration x2     ok         1.38     6.40   0.023  0.086
+friction x1.5    ok         1.32     6.46   0.024  0.083
+3 ticks delay    ok         1.39     6.45   0.023  0.085
+gyro bias 0.05   ok         1.38     6.32   0.023  0.085
+CoM 45 mm        ok         1.29     6.08   0.023  0.082

@@ -29,6 +29,6 @@ void loop() {
   gyroAngle += s.gyroPitch * 0.005f;           // pure integration: drifts away on purpose
   static int n = 0;
   if (++n % 4 == 0)
-    Serial.printf("acc_angle:%.2f,gyro_integral:%.2f,kalman:%.2f,gyro_bias_dps:%.3f,acc_norm_x10:%.2f\n",
-                  s.pitchAcc / sbr::DEG, gyroAngle / sbr::DEG, k / sbr::DEG, kf.bias / sbr::DEG, s.aNorm * 10.f);
+    Serial.printf("acc_angle:%.2f,gyro_integral:%.2f,kalman:%.2f,gyro_bias_dps:%.3f,acc_norm_x10:%.2f,ax:%.2f,ay:%.2f,az:%.2f\n",
+                  s.pitchAcc / sbr::DEG, gyroAngle / sbr::DEG, k / sbr::DEG, kf.bias / sbr::DEG, s.aNorm * 10.f, s.ax, s.ay, s.az);
 }

@@ -5,7 +5,8 @@
   * The two JGA25 motors (round, 25 mm) lie ALONG the axle, end to end, each bolted by its gearbox face
     to the inside of a side FIN (shaft through the fin, wheel outside). Encoder tails meet in the middle.
   * layer 1 = BOTTOM PLATE with two saddles that cradle the motor cans (zip-tied) and tie the fins together
-  * layer 2 = the 7x9 cm PERFBOARD (cut to 5x9) on pads of the fins
+  * layer 2 = the 7x9 cm PERFBOARD (uncut, M3 hole in each corner) on a printed ADAPTER FRAME that screws onto the fin pads;
+    the board holes lie 5 mm beyond the fin ends, so the frame carries four standoffs out to them
   * layer 3 = plain TOP PLATE (battery strapped on it, high = slow tipping = easier to balance)
 
 Printed parts: fin (print 2x, same file), top plate, bottom plate (+ small fit-test piece).
@@ -44,12 +45,17 @@ WHEEL_D = 65.0
 WHEEL_W = 26.0          # <- narrower wheel = narrower robot
 WHEEL_GAP = 1.5         # air gap fin <-> wheel
 
-# --- circuit board (7 x 9 cm perfboard, CUT to 5 x 9 cm) ---
-BOARD_X, BOARD_Y, BOARD_T = 50.0, 90.0, 1.6
-BOARD_HOLE = (21.0, 41.0)       # four corner holes, 4 mm in from the corners
+# --- circuit board (7 x 9 cm perfboard, not cut) ---
+BOARD_X, BOARD_Y, BOARD_T = 70.0, 90.0, 1.6      # 7 cm (front-back) x 9 cm (across the robot) perfboard
+BOARD_HOLE = (31.0, 41.0)       # the board's four corner holes, 4 mm in from the corners (measure yours: edit here)
+PAD_HOLE = (21.0, 41.0)         # the four screw holes of the fin pads (layer 2 and top plate)
+TOP_X = 50.0                    # top plate length
+ADAPT_T = 2.4                   # adapter frame thickness
+ADAPT_W = 12.0                  # width of the frame bars
+STANDOFF_H, STANDOFF_D = 4.0, 8.0   # lifts the board above the screw heads under it
 
 # --- battery on the top plate, lying ACROSS the robot: fits a 2S LiPo or a 2x18650 holder (78 x 41 x 20) ---
-BATT_X, BATT_Y, BATT_Z = 41.0, 78.0, 20.0
+BATT_X, BATT_Y, BATT_Z = 41.0, 78.0, 25.0
 
 # --- structure ---
 FIN_T = 3.0
@@ -57,7 +63,8 @@ FIN_IN = (2 * MOTOR_LEN + MID_GAP) / 2.0     # inner face of a fin, |y|   (= 66)
 NECK = 15.0                     # fin half-width at the bottom (around the motor)
 FIN_HALF = 26.0                 # fin half-width at the top: 52 mm front-to-back
 FLARE_Z = (16.0, 40.0)
-ZB = 45.0                       # underside of the perfboard
+ZB = 45.0                       # top of the fin pads of layer 2 (the adapter frame lies on them)
+BOARD_Z = ZB + ADAPT_T + STANDOFF_H   # underside of the perfboard (on the adapter standoffs)
 ZT = 95.0                        # underside of the top plate (high battery = slow tipping)
 PLATE_T = 2.4
 FIN_BOTTOM = -24.0
@@ -144,10 +151,10 @@ def fin():
     f = Manifold.extrude(cs, FIN_T).rotate((90, 0, 0)).translate((0, FIN_OUT, 0))   # y in [FIN_IN, FIN_OUT]
     outline = Manifold.extrude(cs, FIN_OUT).rotate((90, 0, 0)).translate((0, FIN_OUT, 0))   # fin outline as a tall prism
 
-    bx, by = BOARD_HOLE
+    by = PAD_HOLE[1]
     y0 = by - 4.5
     for sx in (1, -1):
-        for zc in (ZB, ZT):                                   # pads UNDER the board / top plate, screws from above
+        for zc, bx in ((ZB, PAD_HOLE[0]), (ZT, PAD_HOLE[0])):   # pads UNDER the board / top plate, screws from above
             f = f + (wedge(sx * bx, y0, zc) ^ outline)      # pads never stick out past the fin edge
         xa, xb = LOW_PAD_X if sx > 0 else (-LOW_PAD_X[1], -LOW_PAD_X[0])
         f = f + box(xa, xb, FIN_IN - LOW_PAD_Y, FIN_IN + 0.3, PAD_BOTTOM, PAD_BOTTOM + PAD_H)
@@ -161,7 +168,7 @@ def fin():
         holes += cyl_y(0, z, FIN_OUT, y_out, 3.2)
     holes += vslot(0, y_in, y_out, ZB + 12, ZT - 12, 9.0)    # light-weight window between the board and the top
     for sx in (1, -1):                                       # pilot holes in the pads
-        for zc in (ZB, ZT):
+        for zc, bx in ((ZB, PAD_HOLE[0]), (ZT, PAD_HOLE[0])):
             holes += cyl(sx * bx, by, zc - 4.6, zc + 1, PILOT_D / 2)
         xm = sx * (LOW_PAD_X[0] + LOW_PAD_X[1]) / 2
         holes += cyl(xm, FIN_IN - LOW_PAD_Y / 2, PAD_BOTTOM - 1, PAD_BOTTOM + 4.0, PILOT_D / 2)
@@ -171,8 +178,8 @@ def fin():
 def top_plate():
     z0, z1 = ZT, ZT + PLATE_T
     w = FIN_IN - 0.3
-    p = plate(rect(-BOARD_X / 2, BOARD_X / 2, -w, w), z0, z1, 6.0)
-    bx, by = BOARD_HOLE
+    p = plate(rect(-TOP_X / 2, TOP_X / 2, -w, w), z0, z1, 6.0)
+    bx, by = PAD_HOLE
     for sx in (1, -1):
         for sy in (1, -1):
             p = p - cyl(sx * bx, sy * by, z0 - 1, z1 + 1, SCREW_D / 2)
@@ -182,6 +189,25 @@ def top_plate():
     for sy in (1, -1):                                        # lightening windows
         p = p - plate(rect(-14, 14, min(sy * 46, sy * 62), max(sy * 46, sy * 62)), z0 - 1, z1 + 1, 3.0)
     return p
+
+
+def adapter_frame():
+    """Layer-2 adapter: a rectangular frame that lies on the four fin pads (screws at PAD_HOLE) and carries
+    four standoffs under the corner holes of the 7x9 cm perfboard (BOARD_HOLE)."""
+    z0, z1 = ZB, ZB + ADAPT_T
+    px, py = PAD_HOLE
+    bx, by = BOARD_HOLE
+    xo, yo = bx + ADAPT_W / 2, by + ADAPT_W / 2
+    ring = plate(rect(-xo, xo, -yo, yo), z0, z1, 3.0) - plate(rect(-(bx - ADAPT_W / 2), bx - ADAPT_W / 2,
+                                                                  -(by - ADAPT_W / 2), by - ADAPT_W / 2), z0 - 1, z1 + 1, 2.0)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            ring = ring + cyl(sx * bx, sy * by, z1 - 0.1, z1 + STANDOFF_H, STANDOFF_D / 2)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            ring = ring - cyl(sx * px, sy * py, z0 - 1, z1 + 1, SCREW_D / 2)                          # screws into the fin pads
+            ring = ring - cyl(sx * bx, sy * by, z0 + 0.6, z1 + STANDOFF_H + 1, PILOT_D / 2)           # screws of the board
+    return ring
 
 
 def bottom_plate():
@@ -222,8 +248,8 @@ def dummies():
             m, w = m.mirror((0, 1, 0)), w.mirror((0, 1, 0))
         d["motor" + name] = m
         d["wheel" + name] = w
-    d["perfboard"] = box(-BOARD_X / 2, BOARD_X / 2, -BOARD_Y / 2, BOARD_Y / 2, ZB, ZB + BOARD_T)
-    d["esp32"] = box(-14, 14, -26, 26, ZB + BOARD_T, ZB + BOARD_T + 20)   # lies along the axle
+    d["perfboard"] = box(-BOARD_X / 2, BOARD_X / 2, -BOARD_Y / 2, BOARD_Y / 2, BOARD_Z, BOARD_Z + BOARD_T)
+    d["esp32"] = box(-14, 14, -26, 26, BOARD_Z + BOARD_T, BOARD_Z + BOARD_T + 20)   # lies along the axle
     d["battery"] = box(-BATT_X / 2, BATT_X / 2, -BATT_Y / 2, BATT_Y / 2, ZT + PLATE_T, ZT + PLATE_T + BATT_Z)
     return d
 
@@ -255,8 +281,8 @@ def centre_of_mass(parts, D):
         items.append((m.volume() * rho, to_trimesh(m).center_mass[2]))
     items.append((85.0, 0.0)); items.append((85.0, 0.0))                 # 2 motors
     items.append((30.0, 0.0)); items.append((30.0, 0.0))                 # 2 wheels
-    items.append((70.0, ZB + 10))                                        # perfboard + ESP32 + driver + IMU + buck + wires
-    items.append((55.0, ZT + PLATE_T + BATT_Z / 2))                      # 2S LiPo (a 2x18650 holder is about 110 g)
+    items.append((70.0, BOARD_Z + 10))                                        # perfboard + ESP32 + driver + IMU + buck + wires
+    items.append((90.0, ZT + PLATE_T + BATT_Z / 2))                      # 3S LiPo ~1000 mAh
     mass = sum(i[0] for i in items)
     z = sum(i[0] * i[1] for i in items) / mass
     return mass, z
@@ -269,7 +295,7 @@ def main():
         if f.endswith(".stl"):
             os.remove(os.path.join(STL_DIR, f))
 
-    F, TP, BP = fin(), top_plate(), bottom_plate()
+    F, TP, BP, AD = fin(), top_plate(), bottom_plate(), adapter_frame()
     TURN = (-90, 0, 0)                                  # lay a fin on its outer face (countersinks down)
 
     print("Printable parts:")
@@ -277,9 +303,10 @@ def main():
     vol = 2 * export("01_fin_x2", F, TURN)
     vol += export("02_top_plate", TP)
     vol += export("03_bottom_plate_saddle", BP)
+    vol += export("04_board_adapter_frame", AD)
     print(f"  total printed volume (solid): {vol/1000:.0f} cm3  ~ {vol/1000*1.27*0.8:.0f}-{vol/1000*1.27:.0f} g PETG")
 
-    parts = {"finR": F, "finL": F.rotate((0, 0, 180)), "top": TP, "bottom": BP}
+    parts = {"finR": F, "finL": F.rotate((0, 0, 180)), "top": TP, "bottom": BP, "adapter": AD}
     asm = Manifold.batch_boolean(list(parts.values()), OpType.Add)
     to_trimesh(asm).export(os.path.join(STL_DIR, "assembly_preview.stl"))
 
@@ -305,8 +332,8 @@ def main():
         g = min(parts[pn].min_gap(D["wheelR"], 20), parts[pn].min_gap(D["wheelL"], 20))
         print(f"  {pn:6s} to wheels {g:5.1f}")
     print("  bottom plate to motors: %.1f" % min(BP.min_gap(D["motorR"], 20), BP.min_gap(D["motorL"], 20)))
-    print("  board to motors:        %.1f" % (ZB - MOTOR_D / 2))
-    print("  ESP32 top to top plate: %.1f" % (ZT - (ZB + BOARD_T + 20)))
+    print("  board to motors:        %.1f" % (BOARD_Z - MOTOR_D / 2))
+    print("  ESP32 top to top plate: %.1f" % (ZT - (BOARD_Z + BOARD_T + 20)))
     print("  motor tails apart:      %.1f" % D["motorR"].min_gap(D["motorL"], 20))
 
     mass, zc = centre_of_mass(parts, D)

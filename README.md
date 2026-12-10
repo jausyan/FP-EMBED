@@ -42,24 +42,26 @@ The joystick only sets two numbers for the balance loop: **speed (m/s)** and **t
 | 3 | Motors | **JGA25-370 DC gear motor, 12 V, with Hall encoder, 6-pin** (check the gear ratio printed on yours; 150–300 rpm is ideal) | Ø25 mm, 4 mm D-shaft, 11 pulses/rev/channel on the motor shaft, encoder supply 3.3–5 V | 2 | Wheels + wheel speed/position |
 | 4 | Wheels | **65 mm rubber wheel for the JGA25 (4 mm D-bore hub)** | about 26 mm wide | 2 | |
 | 5 | Motor driver | **L298N dual H-bridge module** (red board, with heatsink) | 5–35 V, 2 A per channel, ~1.8 V voltage drop per channel, ENA/ENB enable pins | 1 | Drives both motors. Keep the ENA/ENB jumpers **on** |
-| 6 | Battery | **2S LiPo 7.4 V ≥ 1000 mAh** (a 2×18650 holder also fits now) | 6.0–8.4 V | 1 | Power |
+| 6 | Battery | **3S LiPo 11.1 V ≥ 800 mAh** (XT60/XT30 plug; check that it fits 41 × 78 × 20 mm, a 3S 1000 mAh pack is often about 75 × 35 × 25) | 9.0–12.6 V | 1 | Power |
 | 7 | Regulator | **MP1584EN buck**, set to **5.0 V** first | ≥ 1 A | 1 | ESP32 VIN |
 | 8 | Power switch | slide switch ≥ 2 A | | 1 | |
 | 9 | Capacitors | **470 µF / 16 V** + **100 nF** | | 1 + 1 | Across the L298 +12V terminal and GND |
 | 10 | Resistors | **10 kΩ** | | 4 | Pull-downs on the four L298 IN1–IN4 inputs |
-| 11 | Resistors (optional) | **20 kΩ + 10 kΩ** | divider ratio 3 | 1 + 1 | Battery voltage measurement (GPIO32) |
+| 11 | Resistors (optional) | **47 kΩ + 10 kΩ** | divider ratio 5.7 (12.6 V → 2.2 V at the pin) | 1 + 1 | Battery voltage measurement (GPIO32) |
 | 12 | Chassis | 3D-printed fins + plates (`CHASSIS.md`) + M3 screws | 193 × 65 × 150 mm | 1 | |
-| 13 | Circuit board | **Perfboard 7 × 9 cm, cut to 5 × 9 cm**, female headers | | 1 | Neat circuit (bonus for tidy wiring) |
+| 13 | Circuit board | **Perfboard 7 × 9 cm** (not cut, M3 hole in each corner), female headers | | 1 | Neat circuit (bonus for tidy wiring) |
 | 14 | Wiring | **AWG 22–24 silicone wire**, JST/XT30 battery connector, heat-shrink | | — | |
 | 15 | Phone | any with a browser | | 1 | Web panel |
 
 Notes:
-- **Why a 12 V motor on 7.4 V works:** the controller thinks in "fraction of battery voltage", so it adapts. Top speed is about 45 % of the rating with the L298 (about 60 % with a lower-drop driver), which is enough for a balancing robot. **Do not use 3S**: the L9110S is limited to 12 V and a full 3S pack is 12.6 V.
-- **L298 drops about 1.8 V:** its bipolar bridge loses roughly 1.8 V, so on a 2S pack (7.4 V) the motors see only about 5.6 V at full PWM. That is about 45 % of the 12 V rating: enough for balancing and the slow track, but with less margin. A **3S LiPo (11.1 V) suits the L298 much better** (it accepts up to 35 V; the MP1584 takes up to 28 V): change `VBAT_NOMINAL` to 11.1 and the battery divider to 30 kΩ + 10 kΩ (`VBAT_DIVIDER` 4.0) in `config.h`, and re-run `motor_test`. 2S works too, the sim covers both.
-- **L298 current and heat:** 2 A per channel is plenty for the JGA25 (stall at 7.4 V is about 1.2 A). The module gets warm (about 2 V × current): keep its heatsink uncovered and **never hold a wheel still while powered**.
-- **Module jumpers:** leave the **ENA and ENB jumpers on** (enable always high), and **remove the 5V-EN jumper** (or at least do not connect the module's 5V pin to anything): the ESP32 is powered by the MP1584, not by the L298.
+- **Why a 12 V motor on a 3S pack works:** the controller thinks in "fraction of battery voltage", so it adapts. A 3S pack is 11.1 V nominal and 12.6 V full; the L298 drops about 1.8 V, so the motors see at most about 10.8 V, **below their 12 V rating**. (The old L9110S plan could not use 3S; the L298 accepts up to 35 V and the MP1584 up to 28 V.)
+- **3S settings (already in `config.h`):** `VBAT_NOMINAL` 11.1, `VBAT_LOW` 9.9, `VBAT_CUTOFF` 9.0, `VBAT_DIVIDER` 5.7 (47 kΩ + 10 kΩ), `MOTOR_DEADZONE` 0.22 (about 2.5 V lost in the driver and the gears, so 0.22 of 11.1 V; measure it with `motor_test`). The simulation is tuned for the same numbers.
+- **No divider fitted?** Set `PIN_VBAT = -1` in `config.h`: a floating pin gives wrong voltages and wrong battery compensation.
+- **Gains and a full pack:** the controller output is scaled by 11.1 V / measured voltage, so a full 12.6 V pack feels like 11.1 V. Without the divider the robot is about 13 % stronger on a full pack, and the simulation shows a 2S-tuned robot can fall at 12.6 V.
+- **L298 current and heat:** 2 A per channel is plenty for the JGA25 (stall at 11 V is about 1.8 A). The module gets warm (about 2 V × current): keep its heatsink uncovered and **never hold a wheel still while powered**.
+- **Module jumpers:** leave the **ENA, ENB and 5V-EN jumpers all ON**. The 5V-EN jumper lets the module make its own 5 V logic supply from the `+12V` terminal (rated up to 12 V; a full 3S pack is 12.6 V, slightly above, so the small regulator runs a little warm). **Do not connect the module's `5V` pin to the buck while the jumper is on**: two 5 V sources joined together can damage the module's regulator. (Alternative for 3S: remove the jumper and feed the `5V` pin from the buck, but never both.) The ESP32 is powered by the MP1584 (`VIN`), not by the L298.
 - **Size:** 193 mm wide (limit 200), 150 mm tall (limit 300). The width is set by the motor length; see `CHASSIS.md`.
-- **Battery warning:** never discharge a 2S pack below 6.0 V; use a LiPo-safe charger. The panel shows the voltage if the divider is fitted.
+- **Battery warning:** never discharge a 3S pack below 9.0 V (the robot disarms itself below `VBAT_CUTOFF` 9.0 V when the divider is fitted); use a LiPo-safe charger. The panel shows the voltage if the divider is fitted.
 
 ---
 
@@ -69,12 +71,12 @@ Notes:
 
 ```
  ┌─────────────────┐    ┌────────┐
- │ Battery 2S 7.4V ├─(+)┤ Switch ├───────┬──────────────────────┐
+ │ Battery 3S 11.1V ├─(+)┤ Switch ├───────┬──────────────────────┐
  └────────┬────────┘    └────────┘       │                      │
-          │(−)                           │ 7.4 V                │ 7.4 V
+          │(−)                           │ 11.1 V               │ 11.1 V
           │                          ┌───▼───────────┐     ┌────▼─────────────────┐
           │                          │ MP1584 buck   │     │ L298N  +12V terminal │
-          │                          │ IN 7.4 → 5.0V │     │ 470µF + 100nF to GND │
+          │                          │ IN 11 → 5.0V │     │ 470µF + 100nF to GND │
           │                          └───┬───────────┘     └──────────────────────┘
           │                              │ 5.0 V
           │                              └────────► ESP32 VIN
@@ -184,7 +186,7 @@ The body pitch rate ω is added to the encoder rate because the encoder measures
  (joystick)                                                                   │
  turn command ─► [ yaw PI on gyro-z, heading hold from encoders ] ─► u_turn       │
                                                                                   ▼
-   u_left  = u_bal − u_turn + kBemf·ψ̇L ──► dead-zone map ─► ×(7.4 V / battery) ─► PWM
+   u_left  = u_bal − u_turn + kBemf·ψ̇L ──► dead-zone map ─► ×(11.1 V / battery) ─► PWM
    u_right = u_bal + u_turn + kBemf·ψ̇R
 ```
 
@@ -216,13 +218,15 @@ The body pitch rate ω is added to the encoder rate because the encoder measures
 1. `test/sim/lqr_seed.py` linearises the model, solves an LQR and converts it to the PID structure (starting gains).
 2. `test/sim/tune.py` refines them by Nelder-Mead over **5 plants** (mass ±20 %, battery 6.8–8.2 V, 2× vibration, more friction, gyro bias): the cost is tilt error + control jitter + speed tracking. Result in `src/control/tuned.h`:
 
+> Gains below come from the desktop simulator in `sim/` (profile `sim/profiles/best_auto_3S_L298.json`, 3S 11.1 V, mass 427 g, CoM 40 mm); its Python controller is a line-by-line port of `src/control/*.h`, and `kHead` and `uLp` are now settable like the others.
+
 | Gain | Value | Meaning |
 |---|---|---|
-| `kp` | 9.25 | output (fraction of battery) per rad of tilt |
-| `kd` | 0.22 | per rad/s of tilt rate |
-| `kvp`, `kvi` | 0.34, 0.084 | lean (rad) per m/s and per m |
-| `kyp`, `kyi` | 0.25, 0.63 | yaw loop |
-| `kBemf` | 0.097 | ≈ 1 / no-load wheel speed in rad/s |
+| `kp` | 8.35 | output (fraction of battery) per rad of tilt |
+| `kd` | 0.29 | per rad/s of tilt rate |
+| `kvp`, `kvi` | 0.33, 0.12 | lean (rad) per m/s and per m |
+| `kyp`, `kyi` | 0.14, 1.21 | yaw loop |
+| `kBemf` | 0.073 | ≈ 1 / no-load wheel speed in rad/s |
 
 ![simulation](assets/sim_balance.png)
 
@@ -310,7 +314,7 @@ WebSocket messages: `J,x,y` · `A,1` · `S` · `P,name,value` · `SAVE` · `GET`
 | Wrong wheel / encoder direction → runs away | `motor_test` (wheels in the air) tells which sign to flip; do it before the first balance |
 | Encoder noise or missed edges | `bad` counter in `encoder_test`; 10 kΩ pull-ups to 3V3 |
 | Motor tail / chassis dimensions differ from the assumed JGA25 numbers | Fit-test print first (`CHASSIS.md`) |
-| L298 voltage drop (~1.8 V) makes the motors slow / the dead zone big on 2S | `motor_test` measures both; consider 3S (see section 2); the controller works in fraction of battery voltage |
+| L298 voltage drop (~1.8 V) makes the motors slow / the dead zone big on 2S | `motor_test` measures both; 3S is now the default (the sim and the gains are for 3S); the controller works in fraction of battery voltage |
 | L298 heat | heatsink uncovered, never hold a wheel while powered |
 | ESP32 brown-out when the motors start | buck for logic, 470 µF across the L298 supply, shared GND, pull-downs |
 | WiFi lag or drop | 300 ms failsafe; control runs on its own core |

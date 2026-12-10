@@ -41,8 +41,9 @@ void motorsDriveRaw(float dl, float dr) {
   drive1(PIN_R_IA, CH_R_IA, PIN_R_IB, CH_R_IB, MOTOR_R_SIGN * dr);
 }
 
-void motorsDrive(float ul, float ur) {
-  motorsDriveRaw(sbr::dutyFromCommand(ul, MOTOR_DEADZONE), sbr::dutyFromCommand(ur, MOTOR_DEADZONE));
+void motorsDrive(float ul, float ur, float dead) {
+  if (dead < 0.f) dead = MOTOR_DEADZONE;
+  motorsDriveRaw(sbr::dutyFromCommand(ul, dead), sbr::dutyFromCommand(ur, dead));
 }
 
 void motorsStop() { motorsDriveRaw(0.f, 0.f); }

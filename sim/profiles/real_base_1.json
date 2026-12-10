@@ -1,0 +1,5 @@
+{
+  "name": "real_base_1",
+  "notes": "base PID tuned on the real robot (3S): kp/kd by recorded runs, speed and yaw loops from the sim. Screenshot img/tune-1.jpeg",
+  "controller": {"kp": 4.0, "ki": 0.0, "kd": 0.135, "kvp": 0.5108, "kvi": 0.0553, "kyp": 0.0918, "kyi": 1.947, "kHead": 3.0, "kBemf": 0.045, "gyroLpHz": 100.0, "speedLpHz": 8.0, "uLpHz": 0.0, "vRefSlew": 0.8, "trimDeg": 0.0, "dead": 0.10, "thetaRefMax": 0.17453}
+}

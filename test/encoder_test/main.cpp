@@ -15,8 +15,15 @@ void setup() {
 
 void loop() {
   if (Serial.available() && Serial.read() == 'z') encodersReset();
+  static int last[4] = {-1, -1, -1, -1}; static int chg[4] = {0, 0, 0, 0};
+  const int pins[4] = {PIN_ENC_L_A, PIN_ENC_L_B, PIN_ENC_R_A, PIN_ENC_R_B};
+  for (int k = 0; k < 190; k++) {                       // poll fast so that slow hand-turning is seen
+    for (int i = 0; i < 4; i++) { int v = digitalRead(pins[i]); if (last[i] >= 0 && v != last[i]) chg[i]++; last[i] = v; }
+    delay(1);
+  }
+  Serial.printf("raw levels LA=%d LB=%d RA=%d RB=%d  (changes seen: LA=%d LB=%d RA=%d RB=%d)\n", last[0], last[1], last[2], last[3], chg[0], chg[1], chg[2], chg[3]);
   Serial.printf("L=%ld  R=%ld  (turns: %.3f  %.3f)  bad=%lu\n", (long)encoderLeft(), (long)encoderRight(),
                 encoderLeft() / COUNTS_PER_WHEEL_REV, encoderRight() / COUNTS_PER_WHEEL_REV,
                 (unsigned long)encoderErrors());
-  delay(200);
+  delay(10);
 }

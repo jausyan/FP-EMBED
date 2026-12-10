@@ -1,0 +1,53 @@
+{
+  "name": "best_auto_2S_L298",
+  "saved": "2026-12-09 10:06:44",
+  "notes": "auto-tuned by balancesim.autotune",
+  "controller": {
+    "kp": 8.339927968241646,
+    "ki": 0.0,
+    "kd": 0.32042402756857313,
+    "kvp": 0.379801584014483,
+    "kvi": 0.0533484820195672,
+    "kyp": 0.25,
+    "kyi": 0.63,
+    "kHead": 3.0,
+    "kBemf": 0.1024870962939045,
+    "gyroLpHz": 40.0,
+    "speedLpHz": 8.0,
+    "uLpHz": 0.0,
+    "vRefSlew": 0.8,
+    "trimDeg": 0.0
+  },
+  "plant": {
+    "mb": 0.384,
+    "l": 0.0358,
+    "Ib": 0.0006,
+    "mw": 0.06,
+    "Iw": 3.2e-05,
+    "r": 0.0325,
+    "Jr": 6e-07,
+    "N": 34.0,
+    "Kt": 0.0127,
+    "Ke": 0.0127,
+    "R": 6.0,
+    "fric": 0.05,
+    "Vbat": 7.4,
+    "Vdrop": 1.8,
+    "Iz": 0.002,
+    "cyaw": 0.01,
+    "scrub": 0.01,
+    "track": 0.167,
+    "hImu": 0.06,
+    "gyroNoise": 0.004,
+    "gyroBias": 0.02,
+    "accNoise": 0.015,
+    "vibr": 1.0,
+    "dead": 0.3,
+    "delay": 1,
+    "theta0": 2.0,
+    "push": 0.4
+  },
+  "metrics": {
+    "cost": 7.09162641653948
+  }
+}

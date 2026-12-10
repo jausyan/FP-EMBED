@@ -19,10 +19,13 @@ static const ParamDef PARAMS[] = {
     {"kvi",   &sbr::Params::kvi,   0.f,   2.f},
     {"kyp",   &sbr::Params::kyp,   0.f,   2.f},       // yaw loop
     {"kyi",   &sbr::Params::kyi,   0.f,   10.f},
+    {"kHead", &sbr::Params::kHead, 0.f,   10.f},      // heading hold (same name as in sim/)
     {"kBemf", &sbr::Params::kBemf, 0.f,   0.4f},      // back-EMF feed-forward
     {"trim",  &sbr::Params::trimAngle, -0.2f, 0.2f},  // rad, mechanical balance point
     {"gyroLp", &sbr::Params::gyroLpHz, 0.f, 100.f},
     {"speedLp", &sbr::Params::speedLpHz, 1.f, 50.f},
+    {"dead",  &sbr::Params::deadZone, 0.f, 0.5f},     // motor dead zone compensation (motor_test value)
+    {"uLp",   &sbr::Params::uLpHz, 0.f,   100.f},     // optional output low-pass, 0 = off
     {"vSlew", &sbr::Params::vRefSlew, 0.1f, 5.f},
     {"tiltMax", &sbr::Params::thetaRefMax, 0.02f, 0.35f},
 };

@@ -8,7 +8,7 @@ static const char PANEL_HTML[] PROGMEM = R"rawliteral(<!DOCTYPE html>
 <title>SBR panel</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,sans-serif;background:#10141a;color:#dfe6ee;touch-action:none;user-select:none}
+body{margin:0;font-family:system-ui,sans-serif;background:#10141a;color:#dfe6ee;touch-action:pan-y;user-select:none}
 header{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#18202b;flex-wrap:wrap}
 .badge{padding:3px 10px;border-radius:12px;font-size:13px;background:#334}
 .ok{background:#1d6b3a}.warn{background:#8a6a12}.bad{background:#8a2020}
@@ -22,7 +22,8 @@ canvas{background:#0b0f14;border-radius:10px;width:100%;display:block}
 .tele div{background:#18202b;border-radius:8px;padding:6px;text-align:center}.tele b{display:block;font-size:17px}
 details{background:#18202b;border-radius:10px;padding:8px;margin:8px 0}
 .sl{display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
-input[type=range]{width:100%}
+input[type=range]{width:100%;touch-action:none}
+#msg{font-size:13px;min-height:18px;margin:6px 0;color:#8fd19e}#msg.err{color:#ff8a80}
 </style></head><body>
 <header><b>Self-balancing robot</b><span id="conn" class="badge bad">offline</span><span id="st" class="badge">-</span>
 <span id="bat" class="badge">- V</span></header>
@@ -33,12 +34,14 @@ input[type=range]{width:100%}
 <div>motor<b id="t_u">0</b>cmd</div></div>
 <canvas id="plot"></canvas>
 <details><summary>PID tuning (live)</summary><div id="sliders"></div>
+<div id="msg">-</div>
 <div class="row"><button id="save">Save to flash</button></div></details>
 </main>
 <script>
-let ws,joy={x:0,y:0},mode=0,lastSend=0;const $=id=>document.getElementById(id);
+let ws,joy={x:0,y:0},lowV=9.9,lastSend=0;const $=id=>document.getElementById(id);
 const STATE=['DISARMED','WAIT UPRIGHT','RUNNING'];
-function send(s){if(ws&&ws.readyState==1)ws.send(s)}
+function say(t,e){const m=$('msg');m.textContent=t;m.className=e?'err':''}
+function send(s){if(ws&&ws.readyState==1){ws.send(s);return true}if(s[0]!='J')say('NOT CONNECTED - value not sent',1);return false}
 function connect(){ws=new WebSocket('ws://'+location.hostname+':81/');
  ws.onopen=()=>{$('conn').textContent='online';$('conn').className='badge ok';send('GET')};
  ws.onclose=()=>{$('conn').textContent='offline';$('conn').className='badge bad';setTimeout(connect,1000)};
@@ -46,8 +49,10 @@ function connect(){ws=new WebSocket('ws://'+location.hostname+':81/');
   if(p[0]=='T'){const tilt=+p[1];$('t_tilt').textContent=tilt.toFixed(1);$('t_v').textContent=(+p[2]).toFixed(2);
    $('t_u').textContent=(+p[3]).toFixed(2);const s=+p[4];$('st').textContent=STATE[s];
    $('st').className='badge '+(s==2?'ok':s==1?'warn':'bad');
-   $('bat').textContent=(+p[5]).toFixed(2)+' V';$('bat').className='badge '+(+p[5]<6.6?'bad':'');
+   $('bat').textContent=(+p[5]).toFixed(2)+' V';$('bat').className='badge '+(+p[5]<lowV?'bad':'');
    hist.push(tilt);if(hist.length>160)hist.shift();draw()}
+  else if(p[0]=='V'){lowV=+p[1]}
+  else if(p[0]=='K'){if(p[1]=='err')say('unknown parameter '+p[2],1);else if(p[1]=='saved')say('saved to flash (kept after reboot)');else say(p[1]+' = '+(+p[2]).toFixed(4)+'  applied')}
   else if(p[0]=='D'){mk(p[1],+p[2],+p[3],+p[4])}};}
 const sl={};
 function mk(n,v,lo,hi){let r=sl[n];if(!r){const d=document.createElement('div');d.className='sl';

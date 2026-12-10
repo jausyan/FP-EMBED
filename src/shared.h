@@ -12,7 +12,11 @@ struct Shared {
   volatile bool armReq = false;
   volatile bool stopReq = false;
   // ---- telemetry (control -> web / serial) ----
-  volatile float tiltDeg = 0.f, speed = 0.f, u = 0.f, vbat = 7.4f, thetaRefDeg = 0.f;
+  volatile float tiltDeg = 0.f, speed = 0.f, u = 0.f, vbat = 11.1f, thetaRefDeg = 0.f;
+  volatile float uL = 0.f, uR = 0.f;          // per-wheel commands (before the dead-zone map), for logging
+  volatile int32_t encL = 0, encR = 0;        // raw encoder counts, for logging
+  volatile float testL = 0.f, testR = 0.f;    // raw wheel test drive (console 'm l r'), only while disarmed
+  volatile uint32_t testUntilMs = 0;
   volatile uint8_t state = 0;
   volatile uint32_t overruns = 0, i2cErr = 0, encErr = 0, maxLoopUs = 0;
   // ---- live parameter update (web / serial -> control) ----

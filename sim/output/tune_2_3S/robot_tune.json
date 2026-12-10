@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "tune_2_3S",
+  "created": "2026-12-09 11:22:49",
+  "notes": "3S 11.1 V + L298. dead zone comp 0.25 is an ESTIMATE (measure with motor_test); it is the biggest lever for standing still. yaw 0.10/0.30 (0.25/0.63 unstable on 3S).",
+  "generator": "sim/balancesim (Simulink - Self Balancing Robot PID Tuning)",
+  "firmware_params": {
+    "kp": 10.0,
+    "kd": 0.3,
+    "ki": 0.0,
+    "kvp": 0.5,
+    "kvi": 0.1,
+    "kyp": 0.1,
+    "kyi": 0.3,
+    "kBemf": 0.06524287473098538,
+    "trim": 0.0,
+    "gyroLp": 40.0,
+    "speedLp": 8.0,
+    "vSlew": 0.8,
+    "tiltMax": 0.17453292519943295
+  },
+  "firmware_params_note": "names/units of src/settings.h: trim and tiltMax in rad; sent with `name=value`, then `save`",
+  "tuned_h_only": {
+    "kHead": 3.0,
+    "uLpHz": 0.0,
+    "accCompGain": 1.0,
+    "note": "not settable over serial: only via tuned.h"
+  },
+  "controller_all": {
+    "kp": 10.0,
+    "ki": 0.0,
+    "kd": 0.3,
+    "kvp": 0.5,
+    "kvi": 0.1,
+    "kyp": 0.1,
+    "kyi": 0.3,
+    "kHead": 3.0,
+    "kBemf": 0.06524287473098538,
+    "gyroLpHz": 40.0,
+    "speedLpHz": 8.0,
+    "uLpHz": 0.0,
+    "vRefSlew": 0.8,
+    "trimDeg": 0.0
+  },
+  "plant": {
+    "mb": 0.384,
+    "l": 0.0358,
+    "Ib": 0.0006,
+    "mw": 0.06,
+    "Iw": 3.2e-05,
+    "r": 0.0325,
+    "Jr": 6e-07,
+    "N": 34.0,
+    "Kt": 0.0127,
+    "Ke": 0.0127,
+    "R": 6.0,
+    "fric": 0.05,
+    "Vbat": 11.1,
+    "Vdrop": 1.8,
+    "Iz": 0.002,
+    "cyaw": 0.01,
+    "scrub": 0.01,
+    "track": 0.167,
+    "hImu": 0.06,
+    "gyroNoise": 0.004,
+    "gyroBias": 0.02,
+    "accNoise": 0.015,
+    "vibr": 1.0,
+    "dead": 0.25,
+    "delay": 1,
+    "theta0": 2.0,
+    "push": 0.4
+  },
+  "plant_changed_from_model_defaults": {
+    "Vbat": 11.1,
+    "dead": 0.25
+  },
+  "plant_status": "edited in the simulator; NOT yet verified against the real robot",
+  "measured_on_real_robot": {},
+  "config_h_expectations": {
+    "GEAR_RATIO": 34.0,
+    "WHEEL_RADIUS_M": 0.0325,
+    "TRACK_M": 0.167,
+    "VBAT_NOMINAL": 11.1,
+    "MOTOR_DEADZONE": 0.25,
+    "CONTROL_HZ": 200
+  },
+  "simulation": {
+    "scenario": "Standard test (firmware sim)",
+    "control_dt": 0.005,
+    "physics_substeps": 10,
+    "noise_seed": 1,
+    "actuator_delay_ticks": 1,
+    "run_time_s": 21.999999999999908,
+    "log_samples": 4400,
+    "standard_test": "vRef +0.3 m/s 6-10 s, -0.2 m/s 14-17 s, push 3 s, yaw 1.0 rad/s 18-20 s"
+  },
+  "metrics": {
+    "rms_tilt_deg": 1.3822025407981924,
+    "max_tilt_deg": 6.4629112714929144,
+    "command_jitter": 0.020984766514560244,
+    "u_rms": 0.20915404758173695,
+    "rms_speed_err_mps": 0.06924320279808419,
+    "fall_time_s": null,
+    "samples": 4061
+  },
+  "robustness_sweep": [
+    {
+      "case": "nominal",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.06034774908094581,
+      "rms_tilt_deg": 1.4802371435852286,
+      "max_tilt_deg": 6.431847223051345,
+      "jitter": 0.019638690246101684,
+      "rms_speed_err": 0.07597865758929308
+    },
+    {
+      "case": "mass +20 %",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.059874352947082286,
+      "rms_tilt_deg": 1.467874976925957,
+      "max_tilt_deg": 6.3698162517689045,
+      "jitter": 0.02092100674716641,
+      "rms_speed_err": 0.07537781392354476
+    },
+    {
+      "case": "mass -20 %",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.06432330739792745,
+      "rms_tilt_deg": 1.503309253420125,
+      "max_tilt_deg": 6.479882200442528,
+      "jitter": 0.02177641149036441,
+      "rms_speed_err": 0.07672445125646053
+    },
+    {
+      "case": "battery -0.6 V",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.05450363819321171,
+      "rms_tilt_deg": 1.5015110089183885,
+      "max_tilt_deg": 6.478959406685588,
+      "jitter": 0.018606626719997753,
+      "rms_speed_err": 0.07591891404947301
+    },
+    {
+      "case": "battery +0.8 V",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.07258380720861968,
+      "rms_tilt_deg": 1.4421565643719185,
+      "max_tilt_deg": 6.312966918145377,
+      "jitter": 0.02417542889191758,
+      "rms_speed_err": 0.07568216786937458
+    },
+    {
+      "case": "vibration x2",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.05675775725579605,
+      "rms_tilt_deg": 1.483968158104273,
+      "max_tilt_deg": 6.393073692560467,
+      "jitter": 0.02039428909385891,
+      "rms_speed_err": 0.07643540520052354
+    },
+    {
+      "case": "friction x1.5",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.056342065395591924,
+      "rms_tilt_deg": 1.5120405659824137,
+      "max_tilt_deg": 6.531279306270103,
+      "jitter": 0.017000017212485573,
+      "rms_speed_err": 0.07634327993503551
+    },
+    {
+      "case": "3 ticks delay",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.06584877712233944,
+      "rms_tilt_deg": 1.4930573560752338,
+      "max_tilt_deg": 6.534807206853259,
+      "jitter": 0.01990663892068736,
+      "rms_speed_err": 0.07597091968129698
+    },
+    {
+      "case": "gyro bias 0.05",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.06349648146258484,
+      "rms_tilt_deg": 1.4751758934385468,
+      "max_tilt_deg": 6.320626674053229,
+      "jitter": 0.020541345584500333,
+      "rms_speed_err": 0.07592125722841761
+    },
+    {
+      "case": "CoM 45 mm",
+      "fell": false,
+      "fall_time": null,
+      "yaw_chatter_rad_s": 0.06607423820101192,
+      "rms_tilt_deg": 1.378234561782751,
+      "max_tilt_deg": 6.11107035885393,
+      "jitter": 0.020449535390121686,
+      "rms_speed_err": 0.07385937925377507
+    }
+  ],
+  "files": [
+    "tuned.h",
+    "serial_commands.txt",
+    "sim_log.csv",
+    "sim_plots.png",
+    "sweep.txt",
+    "FLASH.md",
+    "apply_tune.py"
+  ]
+}

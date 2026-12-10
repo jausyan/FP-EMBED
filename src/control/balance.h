@@ -42,10 +42,11 @@ struct Params {
   // ---- yaw ----
   float kyp = 0.f, kyi = 0.f;            // [1/(rad/s)]
   float kHead = 3.f;                     // rad/s of yaw rate per rad of heading error (heading hold)
-  float yawMax = 0.5f;
+  float yawMax = 0.25f;                  // largest yaw correction (fraction of battery): a bad heading must never spin the robot hard
   // ---- motor ----
   float kBemf = 0.f;                     // fraction per (rad/s) wheel speed = 1 / (no-load wheel speed at full PWM)
   float uLpHz = 0.f;                     // optional low-pass on the final command (0 = off)
+  float deadZone = 0.22f;                // PWM duty at which the wheel starts to turn (used by the motor map, set live)
   // ---- safety / start ----
   float tiltCutDeg = 35.f;
   float armDeg = 3.f;                    // must be within +-armDeg to arm
@@ -130,6 +131,7 @@ class BalanceController {
         state_ = State::RUNNING; ramp_ = 0.f;
         pidAngle_.reset(); pidSpeed_.reset(); pidYaw_.reset();
         thetaRef_.reset(0.f); vSlew_.reset(0.f); headingTarget_ = heading_; lpU_.reset(0.f);
+        runT_ = 0.f; satT_ = 0.f;
       }
     }
     Output out;
@@ -141,7 +143,16 @@ class BalanceController {
 
     // ---------------- 4. outer loop: speed PI -> lean angle ---------------------------------
     float vRef = vSlew_.update(vRef_, p.vRefSlew, dt);
-    float thetaCmd = pidSpeed_.update(vRef - v_, dt);
+    // Windup guard: while the wheels cannot lean the body (robot held, wheels in the air or slipping) the speed
+    // loop is positive feedback and would pin the lean request at its limit. So the speed loop is frozen (and its
+    // integrator cleared) during the first second after start and whenever the motors sit at full output for
+    // >0.25 s while the body is nearly upright.
+    runT_ += dt;
+    bool sat = std::fabs(lastUL_) >= 0.99f || std::fabs(lastUR_) >= 0.99f;
+    if (sat && std::fabs(tiltDeg) < 8.f) satT_ += dt; else satT_ = 0.f;
+    float thetaCmd = 0.f;
+    if (runT_ < 1.0f || satT_ > 0.25f) pidSpeed_.reset();
+    else thetaCmd = pidSpeed_.update(vRef - v_, dt);
     float thetaRef = thetaRef_.update(thetaCmd, p.thetaRefSlew, dt);
 
     // ---------------- 5. inner loop: angle PD, D from the gyro ------------------------------
@@ -159,6 +170,7 @@ class BalanceController {
     float base = lpU_.update(uBal);
     out.uL = ramp_ * clampv(base - uYaw + p.kBemf * wLf, -1.f, 1.f);
     out.uR = ramp_ * clampv(base + uYaw + p.kBemf * wRf, -1.f, 1.f);
+    lastUL_ = out.uL; lastUR_ = out.uR;
     dbg_ = {theta_, omega, v_, thetaRef, uBal, uYaw, kf.bias, heading_, pos_};
     return out;
   }
@@ -167,7 +179,7 @@ class BalanceController {
   float dt_ = 0.005f;
   State state_ = State::DISARMED;
   bool armReq_ = false, encPrimed_ = false;
-  float upright_ = 0.f, ramp_ = 0.f;
+  float upright_ = 0.f, ramp_ = 0.f, runT_ = 0.f, satT_ = 0.f, lastUL_ = 0.f, lastUR_ = 0.f;
   float theta_ = 0.f, v_ = 0.f, aCartG_ = 0.f, heading_ = 0.f, headingTarget_ = 0.f, pos_ = 0.f;
   float psiLp_ = 0.f, psiRp_ = 0.f;
   float vRef_ = 0.f, yawRef_ = 0.f;

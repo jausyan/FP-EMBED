@@ -27,7 +27,13 @@ void sendParams(int client) {
 }
 
 void onEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t len) {
-  if (type == WStype_CONNECTED) { sendParams(num); return; }
+  if (type == WStype_CONNECTED) {
+    char b[24];
+    snprintf(b, sizeof(b), "V,%.2f", VBAT_LOW);       // low-battery threshold for the badge
+    ws.sendTXT(num, b);
+    sendParams(num);
+    return;
+  }
   if (type != WStype_TEXT || len == 0) return;
   char msg[64];
   size_t n = min(len, sizeof(msg) - 1);
@@ -49,6 +55,7 @@ void onEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t len) {
     sbr::Params p = gShared.pending;
     portEXIT_CRITICAL(&gShared.mux);
     saveParams(p);
+    ws.sendTXT(num, "K,saved,0");
   } else if (strncmp(msg, "GET", 3) == 0) {
     sendParams(num);
   } else if (msg[0] == 'P') {
@@ -58,7 +65,12 @@ void onEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t len) {
       portENTER_CRITICAL(&gShared.mux);
       bool ok = setParam(gShared.pending, name, v);
       if (ok) gShared.paramsDirty = true;
+      float now = ok ? gShared.pending.*(PARAMS[findParam(name)].field) : 0.f;
       portEXIT_CRITICAL(&gShared.mux);
+      char ack[48];
+      if (ok) snprintf(ack, sizeof(ack), "K,%s,%.5f", name, now);     // value actually applied (after clamping)
+      else snprintf(ack, sizeof(ack), "K,err,%s", name);
+      ws.sendTXT(num, ack);
     }
   }
 }

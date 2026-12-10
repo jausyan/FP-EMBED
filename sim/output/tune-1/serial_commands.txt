@@ -1,0 +1,16 @@
+# type these in the robot's serial console (115200 baud), one per line
+kp=8.33993
+kd=0.32042
+ki=0.00000
+kvp=0.37980
+kvi=0.05335
+kyp=0.25000
+kyi=0.63000
+kBemf=0.10249
+trim=0.00000
+gyroLp=40.00000
+speedLp=8.00000
+vSlew=0.80000
+tiltMax=0.17453
+save
+get

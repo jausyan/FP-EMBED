@@ -25,6 +25,7 @@ static void test(int side) {
     int32_t a = enc(side);
     delay(200);
     int32_t moved = enc(side) - a;
+    if (((int)(d * 100 + 0.5f)) % 4 == 0) Serial.printf("  duty %.2f -> counts in 200 ms: %ld   (total %ld)\n", d, (long)moved, (long)enc(side));
     if (dead < 0 && abs(moved) >= 6) {
       dead = d;
       Serial.printf("wheel starts to turn at duty %.2f  (counts in 200 ms: %ld)\n", d, (long)moved);
@@ -58,10 +59,9 @@ void setup() {
 }
 
 void loop() {
-  if (Serial.available() && Serial.read() == 'g') {
-    test(0);
-    delay(1000);
-    test(1);
-    Serial.println("\ndone. Type g to repeat.");
-  }
+  if (!Serial.available()) return;
+  int c = Serial.read();
+  if (c == 'l') { test(0); Serial.println("\ndone (left only)."); }          // l = left motor only
+  else if (c == 'r') { test(1); Serial.println("\ndone (right only)."); }    // r = right motor only
+  else if (c == 'g') { test(0); delay(1000); test(1); Serial.println("\ndone. Type g to repeat."); }
 }
