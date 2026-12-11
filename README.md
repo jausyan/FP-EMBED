@@ -145,8 +145,6 @@ Keluaran kendali kedua motor dibedakan oleh perintah belok dan kompensasi back-E
 
 ### Tuning dan parameter kendali
 
-### 5.3 Tuning dan Parameter Kendali
-
 Rancangan tuning menggunakan model simulasi pendulum beroda,
 motor, IMU, dan encoder. Nilai awal diperoleh dari pendekatan
 LQR, kemudian disesuaikan dengan optimasi Nelder–Mead.
