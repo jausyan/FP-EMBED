@@ -185,22 +185,6 @@ Berikut ringkasan hasil simulasi yang dilaporkan pada FINAL-PLAN.md. Angka ini b
 
 Hasil tersebut menunjukkan potensi manfaat koreksi percepatan berbasis encoder dalam model simulasi. Validasi pada perangkat fisik tetap diperlukan.
 
-### Grafik Serial Plotter
-
-**Perbandingan sudut raw dan filtered**
-
-[ISI DATA: masukkan gambar Serial Plotter yang memperlihatkan kedua sinyal pada interval waktu yang sama.]
-
-<!-- Setelah gambar tersedia: ![Sudut raw dan filtered](assets/raw_filtered.png) -->
-
-**Respons osilasi saat menjaga keseimbangan**
-
-[ISI DATA: masukkan grafik sudut terhadap waktu saat robot berdiri dan menerima gangguan.]
-
-<!-- Setelah gambar tersedia: ![Respons keseimbangan](assets/balance_response.png) -->
-
-Analisis grafik: [ISI DATA: jelaskan perbedaan noise, amplitudo osilasi, galat sudut dan waktu pemulihan berdasarkan grafik aktual.]
-
 ### Pengujian performa lintasan
 
 | No. | Skenario Pengujian | Hasil | Catatan |
