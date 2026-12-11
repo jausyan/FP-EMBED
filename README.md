@@ -229,4 +229,4 @@ Kendala yang benar-benar terjadi: [ISI DATA]. Solusi yang telah diterapkan dan h
 - Simulasi yang terdokumentasi memberikan parameter awal untuk tuning. Keberhasilan pada perangkat fisik belum dapat disimpulkan dari data yang tersedia.
 - Hasil akhir pengujian: jarak maksimum [ISI DATA] m, kecepatan [ISI DATA] m/s, checkpoint tertinggi [ISI DATA], dan status keseimbangan [ISI DATA].
 
-**Video demonstrasi:** [ISI DATA: URL video robot saat uji coba]
+**Video demonstrasi:** [Video Demo Self Balancing Robot](https://drive.google.com/file/d/1T7HtJ2XDVPdSSRqtAHc50zkxyVXnqy6R/view)
