@@ -11,7 +11,7 @@
 
 ## Latar Belakang dan Tujuan
 
-Self-balancing robot merupakan robot beroda dua yang bekerja berdasarkan prinsip *inverted pendulum*. Posisi tegaknya tidak stabil secara alami sehingga diperlukan sistem kendali yang terus menerus mengoreksi kemiringan badan melalui gerakan roda. Proyek ini bertujuan merancang robot yang mampu mempertahankan keseimbangan secara otomatis dan bergerak melalui lintasan dengan perintah pengguna dari GUI pada ponsel. Sensor IMU dan encoder digunakan sebagai umpan balik untuk mengendalikan sudut, kecepatan, dan arah robot. Target pengujian adalah berdiri pada titik awal dan mencapai checkpoint 1 hingga checkpoint 3 tanpa jatuh. 
+Self-balancing robot merupakan robot beroda dua yang bekerja berdasarkan prinsip *inverted pendulum*. Posisi tegaknya tidak stabil secara alami sehingga diperlukan sistem kendali yang terus menerus mengoreksi kemiringan badan melalui gerakan roda. Proyek ini bertujuan merancang robot yang mampu mempertahankan keseimbangan secara otomatis dan bergerak melalui lintasan dengan perintah pengguna dari GUI pada ponsel. Sensor IMU dan encoder yang digunakan sebagai umpan balik untuk mengendalikan sudut, kecepatan, dan arah robot. Target pengujian adalah berdiri pada titik awal dan mencapai checkpoint 1 hingga checkpoint 3 tanpa jatuh. 
 
 ## Spesifikasi Hardware dan Bill of Materials (BOM)
 
