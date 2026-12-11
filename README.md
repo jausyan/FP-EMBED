@@ -145,23 +145,35 @@ Keluaran kendali kedua motor dibedakan oleh perintah belok dan kompensasi back-E
 
 ### Tuning dan parameter kendali
 
-Rancangan tuning menggunakan model simulasi pendulum beroda, motor, IMU dan encoder. Nilai awal diperoleh dari pendekatan LQR, kemudian disesuaikan dengan optimasi Nelder–Mead pada beberapa variasi model. Parameter berikut merupakan hasil tuning simulasi yang didokumentasikan pada FINAL-PLAN.md, bukan hasil tuning fisik yang telah dikonfirmasi.
+### 5.3 Tuning dan Parameter Kendali
 
-| Parameter | Nilai simulasi | Nilai akhir hardware |
-| --- | ---: | --- |
-| Kp sudut | 9,25 | [ISI DATA] |
-| Ki sudut | 0 (loop PD) | [ISI DATA] |
-| Kd sudut | 0,22 | [ISI DATA] |
-| Kp kecepatan | 0,34 | [ISI DATA] |
-| Ki kecepatan | 0,084 | [ISI DATA] |
-| Kp yaw | 0,25 | [ISI DATA] |
-| Ki yaw | 0,63 | [ISI DATA] |
-| Kompensasi back-EMF | 0,097 | [ISI DATA] |
-| Trim sudut | Belum dikonfirmasi | [ISI DATA] |
+Rancangan tuning menggunakan model simulasi pendulum beroda,
+motor, IMU, dan encoder. Nilai awal diperoleh dari pendekatan
+LQR, kemudian disesuaikan dengan optimasi Nelder–Mead.
+Parameter kendali selanjutnya disesuaikan melalui fitur
+live PID tuning pada GUI controller.
 
-Setpoint keseimbangan nominal adalah posisi tegak (0° terhadap vertikal), dengan koreksi trim dan referensi dinamis dari loop kecepatan. Setpoint/trim aktual hasil kalibrasi: [ISI DATA].
+| Parameter | Nilai Simulasi | Nilai Akhir Hardware |
+|---|---:|---:|
+| Kp sudut | 9,25 | 4,0000 |
+| Ki sudut | 0 | 0,0000 |
+| Kd sudut | 0,22 | 0,1350 |
+| Kp kecepatan | 0,34 | 0,5108 |
+| Ki kecepatan | 0,084 | 0,0553 |
+| Kp yaw | 0,25 | 0,0918 |
+| Ki yaw | 0,63 | 1,9470 |
+| Kompensasi back-EMF | 0,097 | 0,0450 |
+| Trim sudut | Belum dikonfirmasi | 0,0000 |
 
-Tuning fisik direncanakan melalui pengujian arah motor, encoder dan deadzone, kemudian penyesuaian gain sudut, trim, kecepatan dan yaw. Catatan perubahan parameter selama pengujian: [ISI DATA].
+Setpoint keseimbangan nominal ditetapkan pada posisi tegak
+(0° terhadap vertikal) dengan nilai trim sebesar 0.
+
+Penyesuaian parameter kendali dilakukan melalui GUI controller
+secara real-time. Terdapat perbedaan antara nilai parameter
+hasil simulasi dan konfigurasi pada hardware. Penyesuaian ini
+bertujuan untuk memperoleh respons kendali yang sesuai dengan
+karakteristik fisik robot serta mengurangi osilasi saat robot
+mempertahankan keseimbangan.
 
 ### GUI controller
 
