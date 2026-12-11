@@ -203,12 +203,13 @@ Analisis grafik: [ISI DATA: jelaskan perbedaan noise, amplitudo osilasi, galat s
 
 ### Pengujian performa lintasan
 
-| Percobaan | Jarak (m) | Waktu (s) | Kecepatan rata-rata (m/s) | Checkpoint | Status berhasil/jatuh |
-| --- | ---: | ---: | ---: | --- | --- |
-| 1 | — | — | — | — | — |
-| 2 | — | — | — | — | — |
-| 3 | — | — | — | — | — |
-| n | — | — | — | — | — |
+| No. | Skenario Pengujian | Hasil | Catatan |
+|---|---|---|---|
+| 1 | Berdiri tanpa bantuan | Berhasil | [Isi catatan] |
+| 2 | Mempertahankan keseimbangan saat diam | Stabil | [Isi catatan] |
+| 3 | Bergerak maju | Stabil | [Isi catatan] |
+| 4 | Bergerak mundur | Stabil | [Isi catatan] |
+| 5 | Mempertahankan keseimbangan saat bergerak | Stabil| [Isi catatan] |
 
 Kecepatan rata-rata dihitung menggunakan $v=s/t$. Tambahkan baris sesuai jumlah percobaan sebenarnya. Status berhasil ditentukan berdasarkan target lintasan yang ditetapkan sebelum pengujian.
 
