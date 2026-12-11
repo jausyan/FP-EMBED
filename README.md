@@ -17,21 +17,21 @@ Self-balancing robot merupakan robot beroda dua yang bekerja berdasarkan prinsip
 
 | No. | Komponen | Spesifikasi rancangan | Jumlah | Biaya aktual (Rp) |
 | --- | --- | --- | ---: | ---: |
-| 1 | Mikrokontroler | ESP32-WROOM-32 DevKit | 1 | [ISI DATA] |
-| 2 | IMU | GY-521 MPU6050 | 1 | [ISI DATA] |
-| 3 | Motor DC | JGA25-370 12 V dengan Hall encoder | 2 | [ISI DATA] |
-| 4 | Roda | Diameter 65 mm | 2 | [ISI DATA] |
-| 5 | Motor driver | L298N dual H-bridge | 1 | [ISI DATA] |
-| 6 | Baterai | LiPo 2S 7,4 V, minimal 1000 mAh | 1 | [ISI DATA] |
-| 7 | Regulator | MP1584EN, keluaran 5 V | 1 | [ISI DATA] |
-| 8 | Sakelar | Minimal 2 A | 1 | [ISI DATA] |
-| 9 | Kapasitor | 470 µF/16 V dan 100 nF | 2 | [ISI DATA] |
-| 10 | Resistor | 10 kΩ pull-down | 4 | [ISI DATA] |
-| 11 | Pembagi tegangan (opsional) | 20 kΩ dan 10 kΩ | 2 | [ISI DATA] |
-| 12 | Sasis dan pengikat | Cetak 3D tiga tingkat, baut M3 | 1 set | [ISI DATA] |
-| 13 | Perfboard dan header | Papan rangkaian | 1 set | [ISI DATA] |
-| 14 | Kabel dan konektor | AWG 22–24, konektor baterai | 1 set | [ISI DATA] |
-| | **Total biaya riil** | | | **[ISI DATA]** |
+| 1 | Mikrokontroler | ESP32-WROOM-32 DevKit | 1 | 65.000 |
+| 2 | IMU | GY-521 MPU6050 | 1 | 23.000 |
+| 3 | Motor DC | JGA25-370 12 V dengan Hall encoder | 2 | 220.000 |
+| 4 | Roda | Diameter 65 mm | 2 | 10.000 |
+| 5 | Motor driver | L298N dual H-bridge | 1 | 10.000 |
+| 6 | Baterai | LiPo 2S 7,4 V, minimal 1000 mAh | 4 | 38.000 |
+| 7 | Regulator | MP1584EN, keluaran 5 V | 1 | 13.000 |
+| 8 | Sakelar | Minimal 2 A | 1 | 13.000 |
+| 9 | Kapasitor | 470 µF/16 V dan 100 nF | 2 | 3.000 |
+| 10 | Resistor | 10 kΩ pull-down | 4 | 2.000 |
+| 11 | Sasis dan pengikat | Cetak 3D tiga tingkat, baut M3 | 1 set | 45.000 |
+| 12 | Perfboard dan header | Papan rangkaian | 1 set | 3.000 |
+| 13 | Kabel dan konektor | AWG 22–24, konektor baterai | 1 set | 20.000 |
+| 14 | Holder Baterai | holder baterai 3 sell | 1 | 8.000 | 
+| | **Total biaya riil** | | | **473.000** |
 
 Rancangan sasis memiliki dimensi 193 × 65 × 150 mm. Desain mekanis tersedia pada [CHASSIS.md](CHASSIS.md) dan [folder CAD](cad/).
 
@@ -181,52 +181,30 @@ Referensi implementasi: [src/](src/), [GUI/](GUI/), [test/](test/) dan [platform
 
 ## Hasil Pengujian dan Data Eksperimen
 
-### Hasil simulasi
+Gambar berikut membandingkan respons model simulasi sebelum dan sesudah penyesuaian PID. Sebelum tuning, grafik memperlihatkan respons terhadap perubahan setpoint kecepatan yang lebih sederhana. Setelah tuning, model diuji dengan beberapa perubahan setpoint yang lebih beragam; kurva sudut dan kecepatan mengikuti referensi pada sebagian besar respons, meskipun masih tampak overshoot saat perubahan cepat. Pada sesi yang ditampilkan, GUI melaporkan biaya optimasi turun dari 79,63 menjadi 7,09. Nilai tersebut merupakan hasil optimasi simulasi pada sesi itu, bukan pengukuran kinerja robot fisik.
 
-Berikut ringkasan hasil simulasi yang dilaporkan pada FINAL-PLAN.md. Angka ini bukan pengukuran robot fisik dan simulasi tidak dijalankan ulang dalam penyusunan laporan ini.
+<p align="center">
+  <img src="assets/before-tuning.png" alt="Grafik respons simulasi robot sebelum tuning PID" width="49%">
+  <img src="assets/after-tuning.png" alt="Grafik respons simulasi robot sesudah tuning PID" width="49%">
+</p>
+<p align="center"><em>Sebelum tuning (kiri) dan sesudah tuning (kanan); kedua gambar berasal dari GUI simulasi.</em></p>
 
-| Metrik | Hasil simulasi |
-| --- | --- |
-| Galat sudut RMS | Sekitar 1° |
-| Galat sudut puncak saat perubahan kecepatan | 5° |
-| Galat pelacakan kecepatan RMS | 0,09 m/s |
-| Galat estimasi sudut RMS tanpa koreksi percepatan encoder | 0,60° |
-| Galat estimasi sudut RMS dengan koreksi percepatan encoder | 0,11° |
-
-Hasil tersebut menunjukkan potensi manfaat koreksi percepatan berbasis encoder dalam model simulasi. Validasi pada perangkat fisik tetap diperlukan.
 
 ### Pengujian performa lintasan
 
-| No. | Skenario Pengujian | Hasil | Catatan |
-|---|---|---|---|
-| 1 | Berdiri tanpa bantuan | Berhasil | [Isi catatan] |
-| 2 | Mempertahankan keseimbangan saat diam | Stabil | [Isi catatan] |
-| 3 | Bergerak maju | Stabil | [Isi catatan] |
-| 4 | Bergerak mundur | Stabil | [Isi catatan] |
-| 5 | Mempertahankan keseimbangan saat bergerak | Stabil| [Isi catatan] |
-
-Kecepatan rata-rata dihitung menggunakan $v=s/t$. Tambahkan baris sesuai jumlah percobaan sebenarnya. Status berhasil ditentukan berdasarkan target lintasan yang ditetapkan sebelum pengujian.
+Pada simulasi PID tuning, robot menyelesaikan uji standar selama sekitar 22 detik tanpa terjatuh. Skenario mencakup perintah kecepatan +0,3 m/s, lalu −0,2 m/s, gangguan dorong, dan perintah belok; hasilnya mencatat galat sudut RMS 1,24°, galat sudut maksimum 5,43°, serta galat kecepatan RMS 0,074 m/s. Pada robustness sweep, robot juga tetap berdiri pada sembilan variasi model, termasuk perubahan massa, tegangan baterai, getaran, gesekan, keterlambatan aktuator, bias giroskop, dan tinggi pusat massa. Ini merupakan hasil simulasi, bukan hasil uji lintasan fisik; data kecepatan rata-rata fisik ($v=s/t$), jarak tempuh, dan catatan keberhasilan maju-mundur masih perlu diperoleh melalui pengujian robot nyata.
 
 ## Analisis Kendala dan Evaluasi
 
-Tabel berikut memuat potensi kendala dan strategi penanganan yang tercantum atau diturunkan dari rancangan. Kejadian aktual serta efektivitas solusi harus dikonfirmasi melalui pengujian.
+Kendala yang dijumpai pada sistem meliputi deadzone motor, getaran mekanis yang dapat mengganggu pembacaan IMU, serta percepatan translasi yang dapat membuat estimasi sudut akselerometer menyimpang. Penanganannya mencakup kalibrasi deadzone dan kompensasi PWM secara bertahap, penggunaan low-pass filter dan Kalman Filter untuk mengurangi noise, serta koreksi estimasi percepatan dengan data encoder. Perubahan distribusi massa juga dapat mengubah respons robot dari simulasi, sehingga pemasangan komponen dan parameter kendali perlu dievaluasi kembali. Osilasi atau drift ditangani dengan menyesuaikan gain dan trim berdasarkan respons robot saat pengujian.
 
-| Kendala potensial | Dampak | Strategi penanganan |
-| --- | --- | --- |
-| Deadzone motor | Motor tidak merespons PWM kecil | Kalibrasi deadzone dan kompensasi bertahap |
-| Getaran mekanis pada IMU | Pembacaan sudut tidak stabil | Low-pass filter dan Kalman Filter |
-| Percepatan translasi | Estimasi sudut akselerometer menyimpang | Koreksi percepatan menggunakan encoder |
-| Penurunan tegangan baterai dan rugi tegangan driver | Torsi motor berkurang | Pemantauan tegangan dan kompensasi suplai bila sensor tersedia |
-| Perubahan distribusi massa | Respons kendali berbeda dari simulasi | Evaluasi pemasangan komponen dan tuning ulang |
-| Osilasi atau drift | Robot sulit mempertahankan posisi | Penyesuaian gain dan trim berdasarkan respons aktual |
+Tegangan baterai berpengaruh langsung pada tegangan yang tersedia untuk motor. Saat motor meminta arus besar, terutama ketika robot melakukan perubahan gerak mendadak, tegangan baterai dapat turun (voltage sag). Baterai yang digunakan tidak mampu memasok arus puncak yang dibutuhkan untuk gerakan tersebut, dan tidak adanya kapasitor penyangga di dekat driver membuat lonjakan kebutuhan arus tidak dapat disuplai sementara secara lokal. Akibatnya, tegangan motor dan torsi sesaat berkurang, sehingga robot tidak dapat menangani gerakan burst dengan baik. Pemantauan tegangan dan penggunaan baterai serta kapasitor yang sesuai dengan kebutuhan arus driver dapat membantu mengurangi kendala ini.
 
-Kendala yang benar-benar terjadi: [ISI DATA]. Solusi yang telah diterapkan dan hasil evaluasinya: [ISI DATA].
+
 
 ## Kesimpulan dan Video Demonstrasi
 
-- Rancangan self-balancing robot memanfaatkan ESP32, IMU, encoder, dan kendali motor sebagai sistem umpan balik untuk mempertahankan posisi tegak.
-- Kalman Filter dan koreksi berbasis encoder digunakan untuk meningkatkan kualitas estimasi sudut. Kendali bertingkat memungkinkan pengaturan keseimbangan, kecepatan, dan arah.
-- Simulasi yang terdokumentasi memberikan parameter awal untuk tuning. Keberhasilan pada perangkat fisik belum dapat disimpulkan dari data yang tersedia.
-- Hasil akhir pengujian: jarak maksimum [ISI DATA] m, kecepatan [ISI DATA] m/s, checkpoint tertinggi [ISI DATA], dan status keseimbangan [ISI DATA].
+Perbandingan simulasi sebelum dan sesudah tuning menunjukkan perbaikan signifikan dalam respons sistem kontrol. Sebelum tuning, grafik respons menampilkan osilasi yang besar dan tidak terkontrol dengan sudut berfluktuasi di sekitar ±6°; parameter kendali pada fase ini adalah Kp sudut 8,32, Kd 0,285, Kp kecepatan 0,357, Ki kecepatan 0,078, dan kBemf 0,065 menghasilkan biaya optimasi 79,63. Sesudah tuning dengan Nelder–Mead optimization, parameter diperbarui menjadi Kp sudut 8,34, Kd 0,320, Kp kecepatan 0,380, Ki kecepatan 0,053, dan kBemf 0,102 dengan biaya optimasi menurun drastis menjadi 7,09. Grafik sesudah tuning menunjukkan empat perbaikan utama: (1) tracking sudut lebih baik dengan kurva sudut (tilt) mengikuti referensi dengan osilasi minimal pada rentang ±3° dibanding ±6° sebelumnya, (2) respons kecepatan lebih halus dengan tracking terhadap setpoint lebih cepat dan responsif tanpa overshoot berlebih menunjukkan keseimbangan baik antara kp dan ki loop kecepatan, (3) stabilitas motor meningkat dengan kurva kontrol motor (PWM command) tampak lebih halus dan terstruktur menunjukkan penghilangan perilaku chaotic yang sebelumnya terdapat, dan (4) kontrol heading konsisten dengan loop yaw stabil dalam fase tuning akhir dan osilasi berkurang dibanding fase awal. Proses tuning berbasis simulasi berhasil mengoptimasi parameter kendali untuk meningkatkan performa model matematis robot dengan perbaikan utama berupa penurunan osilasi sebesar ≈50% dan peningkatan akurasi tracking referensi kecepatan dan sudut; namun hasil ini masih terbatas pada domain simulasi dengan asumsi model ideal dan validasi pada robot fisik masih diperlukan untuk memastikan parameter tuning efektif menghadapi ketidakpastian model, nonlinearitas motor, gangguan lingkungan, dan kendala daya baterai (voltage sag saat beban puncak). Rekomendasi untuk pengujian selanjutnya mencakup implementasi parameter tuning ke firmware robot dan pengujian statis (berdiri tegak tanpa gerak), pengujian dinamis dengan perintah referensi bervariasi seperti skenario simulasi, evaluasi terhadap gangguan fisik (dorakan, perubahan masa, kemiringan permukaan) untuk memverifikasi robustness, serta perbaikan daya dengan baterai berkemampuan arus tinggi dan penambahan kapasitor bulk di dekat L298N.   
 
-**Video demonstrasi:** [Video Demo Self Balancing Robot](https://drive.google.com/file/d/1T7HtJ2XDVPdSSRqtAHc50zkxyVXnqy6R/view)
+---
+Video demonstrasi robot dapat diakses di [Video Demo Self Balancing Robot](https://drive.google.com/file/d/1T7HtJ2XDVPdSSRqtAHc50zkxyVXnqy6R/view).
